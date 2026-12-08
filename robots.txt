@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /scripts/
 
 Sitemap: https://shubhitsardana.github.io/sitemap.xml
+

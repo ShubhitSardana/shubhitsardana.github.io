@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Manuscript Motion — Blur-to-Ink Reveals & Reduced-Motion Support
+   ========================================================================== */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 480ms var(--ease-out), transform 520ms var(--ease-out);
+  transition-delay: calc(var(--stagger, 0) * 45ms);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; transition: none; }
+  body { transition: none; }
+  [data-reveal], #research-modal > article, #paper-modal > article, #author-drawer > article,
+  #paper-modal[data-open="true"] div[data-role="paper-modal-content"] > *,
+  button[data-role="scroll-indicator"][data-visible="true"] {
+    opacity: 1; filter: none; transform: none; transition: none; animation: none;
+  }
+}

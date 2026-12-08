@@ -1,0 +1,77 @@
+{
+  "name": "Shubhit Sardana",
+  "paperTitle": "Gravity’s Lowest Note: The Nanohertz Hum",
+  "classification": "ORCID: 0009-0007-2913-7704 · [astro-ph.CO, astro-ph.HE, astro-ph.IM, gr-qc]",
+  "editionDate": "December 2026",
+  "email": "sardanashubhit@gmail.com",
+  "orcid": "0009-0007-2913-7704",
+  "inspireId": "2825517",
+  "cvPath": "assets/pdf/Shubhit_Sardana_CV_08-12-2026.pdf",
+  "keywords": "Continuous Gravitational Waves · Nanohertz Gravitational Waves · Pulsar Timing Arrays · Standard Siren Cosmology",
+  "affiliations": [
+    "1 Upcoming position: OzGrav, Centre for Astrophysics and Supercomputing, Swinburne University of Technology, Melbourne, VIC, Australia (PhD Researcher, joining late 2026)"
+  ],
+  "abstract": "This manuscript compiles my academic portfolio. I am an incoming PhD Researcher in gravitational-wave astrophysics joining OzGrav at Swinburne University of Technology in late 2026. This summarizes my researches across nanohertz gravitational waves, pulsar timing array (PTA) noise modeling, resolvable continuous-wave signals, and standard-siren cosmology, alongside my computational experience, academic training, international research works, talks, collaborations, and publication archive.",
+  "introduction": [
+    "I am Shubhit Sardana, an incoming PhD Researcher in gravitational-wave astrophysics who completed the BS–MS Dual Degree in Physics at the Indian Institute of Science Education and Research (IISER) Bhopal in May 2026. I will join the ARC Centre of Excellence for Gravitational Wave Discovery (OzGrav) at Swinburne University of Technology in Melbourne as a PhD Researcher in late 2026. My research focuses on observing the Universe in the nanohertz gravitational-wave band through pulsar timing arrays, Bayesian noise inference, and multi-messenger cosmology.",
+    "During my training and international internships at the Max Planck Institute for Gravitational Physics (AEI) in Hannover, LMU Munich, and within the EPTA and InPTA collaborations, I have helped developing scripts pertaining to the development of pulsar timing and noise-analysis, ensemble red-noise properties and solar-wind Gaussian processes, and targeted standard-siren cosmology with PTAs to constrain cosmic expansion with supermassive black hole binaries.",
+    "This portfolio is structured as a single research manuscript. Section I introduces my background and outlines my four core research interests in Subsection I.A; Section II summarizes my technical and statistical methodology; Section III records my education, research appointments, and talks; Section IV collects acknowledgements and correspondence; and Section V presents my citation summary and complete bibliography."
+  ],
+  "acknowledgements": {
+    "intro": "Research in pulsar timing arrays and gravitational-wave cosmology thrives on collaboration. I am grateful to my advisors, internship hosts, co-authors, and consortium colleagues across the European Pulsar Timing Array (EPTA), Indian Pulsar Timing Array (InPTA), and OzGrav.",
+    "collaborators": [
+      {
+        "name": "Dr. Boris Goncharov",
+        "url": "https://bgoncharov.com/",
+        "role": "Internship Supervisor & Collaborator",
+        "affiliation": "Senior Scientist, Max Planck Institute for Gravitational Physics (AEI), Hannover, Germany"
+      },
+      {
+        "name": "Dr. Mayuresh Surnis",
+        "url": "https://phy.iiserb.ac.in/faculty_details?msurnis",
+        "role": "Master's Thesis Advisor & Collaborator",
+        "affiliation": "Assistant Professor, IISER Bhopal, India"
+      },
+      {
+        "name": "Dr. Karan Molaverdikhani",
+        "url": "https://scholar.google.com/citations?user=tUVNFiQAAAAJ&hl=en",
+        "role": "Internship Supervisor",
+        "affiliation": "Ludwig Maximilian University of Munich (LMU Munich), Germany"
+      },
+      {
+        "name": "Jacob Cardinal Tremblay",
+        "url": "https://jacobct.github.io/",
+        "role": "Collaborator",
+        "affiliation": "PhD Researcher, Max Planck Institute for Gravitational Physics (AEI), Hannover, Germany"
+      }
+    ]
+  },
+  "contactNote": "Feel free to reach out by email for research discussions, collaborations, talks, or general inquiries.",
+  "contactMeta": [
+    { "label": "Upcoming Affiliation", "value": "OzGrav · Swinburne University of Technology" },
+    { "label": "ORCID", "value": "0009-0007-2913-7704" },
+    { "label": "INSPIRE ID", "value": "2825517" }
+  ],
+  "socials": [
+    { "label": "INSPIRE-HEP", "url": "https://inspirehep.net/authors/2825517" },
+    { "label": "ORCID", "url": "https://orcid.org/0009-0007-2913-7704" },
+    { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=ini6S2MAAAAJ" },
+    { "label": "NASA ADS", "url": "https://ui.adsabs.harvard.edu/search/q=orcid%3A0009-0007-2913-7704" },
+    { "label": "GitHub", "url": "https://github.com/shubhitsardana" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/shubhitsardana/" }
+  ],
+  "methods": [
+    {
+      "title": "Programming & Scientific",
+      "items": ["Python (Proficient), C / C++", "NumPy, SciPy, Pandas, Matplotlib", "Mathematica & LaTeX"]
+    },
+    {
+      "title": "Statistical Inference",
+      "items": ["Bayesian & Hierarchical Inference", "Gaussian processes", "MCMC & HMC"]
+    },
+    {
+      "title": "Computing & Systems",
+      "items": ["Linux / UNIX environments (Proficient)", "High-Performance Computing (HPC)", "Bash scripting & Git / GitHub"]
+    }
+  ]
+}

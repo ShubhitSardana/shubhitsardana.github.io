@@ -5,38 +5,21 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://shubhitsardana.github.io/</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://shubhitsardana.github.io/#about</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
+    <loc>https://shubhitsardana.github.io/supplementary.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://shubhitsardana.github.io/#publications</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://shubhitsardana.github.io/#research</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://shubhitsardana.github.io/#talks</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://shubhitsardana.github.io/#skills</loc>
-    <lastmod>2026-08-21T00:00:00+00:00</lastmod>
+    <loc>https://shubhitsardana.github.io/assets/pdf/Shubhit_Sardana_CV_08-12-2026.pdf</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
 </urlset>
+

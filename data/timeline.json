@@ -1,0 +1,89 @@
+{
+  "education": [
+    {
+      "period": "Joining Late 2026",
+      "title": "PhD Researcher in Center for Astrophysics and Supercomputing",
+      "organization": "OzGrav · Centre for Astrophysics and Supercomputing, Swinburne University of Technology",
+      "location": "Melbourne, Victoria, Australia",
+      "details": [
+        "Incoming PhD researcher with the ARC Centre of Excellence for Gravitational Wave Discovery (OzGrav), focusing on pulsar timing arrays, nanohertz gravitational waves, continuous-wave searches, and observational cosmology."
+      ]
+    },
+    {
+      "period": "Dec 2021 – May 2026",
+      "title": "BS–MS Dual Degree in Physics",
+      "organization": "Indian Institute of Science Education and Research (IISER) Bhopal",
+      "location": "Bhopal, India",
+      "details": [
+        "Overall CPI: 8.48 / 10  ·  MS Coursework Average (1 yr): 9.27 / 10  ·  BS Coursework Average (4 yrs): 8.26 / 10.",
+        "Master's Thesis: Using Interplanetary Scintillation (IPS) to understand the Pulsar Timing Array noise budget."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "period": "Jun 2025 – May 2026",
+      "title": "Master's Thesis Research",
+      "organization": "IISER Bhopal · Advisors: Dr. Mayuresh Surnis & Dr. M. A. Krishnakumar (NCRA–TIFR)",
+      "location": "Bhopal / Pune, India",
+      "description": "Using Interplanetary Scintillation (IPS) observations to model heliospheric electron-density fluctuations and constrain the chromatic Pulsar Timing Array noise budget."
+    },
+    {
+      "period": "Aug 2025 – Mar 2026",
+      "title": "Research Intern",
+      "organization": "Max Planck Institute for Gravitational Physics (AEI) · Host: Dr. Boris Goncharov",
+      "location": "Hannover, Germany",
+      "description": "Formulated and evaluated Targeted Standard Siren Cosmology with Pulsar Timing Arrays (arXiv:2603.12168), analyzing H₀ and Ω_M inference from targeted SMBHB candidates."
+    },
+    {
+      "period": "Feb 2025 – Jun 2025",
+      "title": "Research Collaboration",
+      "organization": "Noise Analysis Group, Indian Pulsar Timing Array (InPTA)",
+      "location": "India",
+      "description": "Incorporated Solar Wind Gaussian Processes into high-precision single-pulsar noise modeling for InPTA Data Release 2 Noise Analysis and Stochastic GW Background searches."
+    },
+    {
+      "period": "May 2024 – Aug 2024",
+      "title": "Research Intern",
+      "organization": "Max Planck Institute for Gravitational Physics (AEI) · Host: Dr. Boris Goncharov",
+      "location": "Hannover, Germany",
+      "description": "Characterized ensemble noise properties of pulsars in the European Pulsar Timing Array (EPTA DR2+) and their impact on inferring SMBHB gravitational-wave signatures (MNRAS & Nature Communications)."
+    },
+    {
+      "period": "Dec 2023 – Apr 2024",
+      "title": "Research Intern",
+      "organization": "Ludwig Maximilian University of Munich (LMU Munich) · Host: Dr. Karan Molaverdikhani",
+      "location": "Munich, Germany",
+      "description": "Analyzed archival Expanded Very Large Array (EVLA) radio interferometric datasets to search for radio emission from exoplanet host stars using CASA and WSClean."
+    },
+    {
+      "period": "May 2023 – Dec 2023",
+      "title": "Research Intern",
+      "organization": "IISER Bhopal · Host: Dr. Mayuresh Surnis",
+      "location": "Bhopal, India",
+      "description": "Built pulsar search, folding, and timing analysis pipelines for Giant Metrewave Radio Telescope (GMRT) observations with PRESTO and Tempo2."
+    }
+  ],
+  "talks": [
+    {
+      "date": "May 20, 2026",
+      "venue": "EPTA-wide Teleconference",
+      "title": "The Targeted Standard Siren Cosmology with Pulsar Timing Arrays"
+    },
+    {
+      "date": "Mar 5, 2025",
+      "venue": "InPTA-wide Teleconference",
+      "title": "Exploring the time variability of the solar wind using LOFAR pulsar data"
+    },
+    {
+      "date": "Oct 17, 2024",
+      "venue": "IPTA GW-Analysis Teleconference",
+      "title": "Ensemble noise properties of pulsars in EPTA and implications"
+    },
+    {
+      "date": "Jul 29, 2024",
+      "venue": "EPTA-wide Teleconference",
+      "title": "Ensemble noise properties of pulsars in EPTA"
+    }
+  ]
+}
