@@ -1,6 +1,6 @@
 {
   "name": "Shubhit Sardana",
-  "paperTitle": "Gravity’s Lowest Note: The Nanohertz Hum",
+  "paperTitle": "Listening to Gravity’s Lowest Note",
   "classification": "ORCID: 0009-0007-2913-7704 · [astro-ph.CO, astro-ph.HE, astro-ph.IM, gr-qc]",
   "editionDate": "December 2026",
   "email": "sardanashubhit@gmail.com",
@@ -15,7 +15,7 @@
   "introduction": [
     "I am Shubhit Sardana, an incoming PhD Researcher in gravitational-wave astrophysics who completed the BS–MS Dual Degree in Physics at the Indian Institute of Science Education and Research (IISER) Bhopal in May 2026. I will join the ARC Centre of Excellence for Gravitational Wave Discovery (OzGrav) at Swinburne University of Technology in Melbourne as a PhD Researcher in late 2026. My research focuses on observing the Universe in the nanohertz gravitational-wave band through pulsar timing arrays, Bayesian noise inference, and multi-messenger cosmology.",
     "During my training and international internships at the Max Planck Institute for Gravitational Physics (AEI) in Hannover, LMU Munich, and within the EPTA and InPTA collaborations, I have helped developing scripts pertaining to the development of pulsar timing and noise-analysis, ensemble red-noise properties and solar-wind Gaussian processes, and targeted standard-siren cosmology with PTAs to constrain cosmic expansion with supermassive black hole binaries.",
-    "This portfolio is structured as a single research manuscript. Section I introduces my background and outlines my four core research interests in Subsection I.A; Section II summarizes my technical and statistical methodology; Section III records my education, research appointments, and talks; Section IV collects acknowledgements and correspondence; and Section V presents my citation summary and complete bibliography."
+    "This portfolio is structured as a single research manuscript. Section I introduces my background and outlines my four core research interests in Subsection I.A; Section II records my education, research appointments, and talks; Section III summarizes my technical and statistical methodology; Section IV collects acknowledgements and correspondence; and Section V presents my citation summary and complete bibliography."
   ],
   "acknowledgements": {
     "intro": "Research in pulsar timing arrays and gravitational-wave cosmology thrives on collaboration. I am grateful to my advisors, internship hosts, co-authors, and consortium colleagues across the European Pulsar Timing Array (EPTA), Indian Pulsar Timing Array (InPTA), and OzGrav.",
