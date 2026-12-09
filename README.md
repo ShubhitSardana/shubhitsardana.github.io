@@ -14,4 +14,4 @@ Styled as an archival physics preprint, the site presents my research in nanoher
 
 ## License
 
-See [LICENSE.txt](LICENSE.txt).
+See [LICENSE.txt](LICENSE).
