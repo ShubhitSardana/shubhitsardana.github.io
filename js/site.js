@@ -2,7 +2,7 @@
    Full Manuscript Controller + Hidden On-Demand INSPIRE-HEP Sync
    ========================================================================== */
 
-import { observeReveals, prefersReducedMotion, showToast } from "./chrome.js";
+import { linkifyReferences, observeReveals, prefersReducedMotion, showToast } from "./chrome.js";
 import { mountSimulation } from "./physics-canvas.js";
 
 const CACHE_KEY = "inspire_live_cache_v4";
@@ -287,9 +287,14 @@ function renderRichAbstract(container, rawText = "") {
     return p;
   }));
 
+  applyKatex(container);
+}
+
+function applyKatex(root) {
+  if (!root) return;
   if (typeof window.renderMathInElement === "function") {
     try {
-      window.renderMathInElement(container, {
+      window.renderMathInElement(root, {
         delimiters: [
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false },
@@ -297,6 +302,16 @@ function renderRichAbstract(container, rawText = "") {
         throwOnError: false,
       });
     } catch { /* fallback to raw text if KaTeX fails */ }
+    return;
+  }
+  if (!applyKatex.pending) applyKatex.pending = new Set();
+  applyKatex.pending.add(root);
+  if (!applyKatex.bound) {
+    applyKatex.bound = true;
+    window.addEventListener("load", () => {
+      applyKatex.pending.forEach((el) => applyKatex(el));
+      applyKatex.pending.clear();
+    }, { once: true });
   }
 }
 
@@ -350,6 +365,7 @@ function renderProfile(profile) {
     introBox.replaceChildren(...profile.introduction.map((para) => {
       const p = document.createElement("p"); p.textContent = para; return p;
     }));
+    applyKatex(introBox);
   }
 
   const methodsGrid = document.querySelector('[data-grid="methods"]');
@@ -466,6 +482,7 @@ function renderTimelineAndTalks(timeline) {
       right.append(h3, org, p); art.append(time, right); li.append(art);
       return li;
     }));
+    applyKatex(expList);
     observeReveals(expList);
     applyScrollCap(expList, 3.35);
   }
@@ -491,7 +508,7 @@ function renderTimelineAndTalks(timeline) {
 /* --------------------------------------------------------------------------
    Section II: Research Grid & Jump-Free Modal
    -------------------------------------------------------------------------- */
-function initResearchSection(research, getPapers) {
+function initResearchSection(research, getPapers, profile) {
   const grid = document.querySelector('div[data-grid="research"]');
   const modal = document.getElementById("research-modal");
   if (!grid || !Array.isArray(research)) return;
@@ -516,7 +533,7 @@ function initResearchSection(research, getPapers) {
     lastTrigger = triggerEl;
 
     modal.querySelector('[data-role="modal-section"]').textContent = `${item.sectionRef} · ${item.regime}`;
-    modal.querySelector("#modal-title").textContent = `${item.letter}. ${item.title}`;
+    modal.querySelector("#modal-title").textContent = item.title;
     modal.querySelector('[data-role="modal-caption"]').textContent = item.caption || "";
     modal.querySelector('[data-field="modal-equation"]').textContent = item.equation || "";
 
@@ -576,6 +593,9 @@ function initResearchSection(research, getPapers) {
       papersUl.replaceChildren();
     }
 
+    const modalScroll = modal.querySelector('[data-role="modal-scroll"]');
+    applyKatex(modalScroll);
+    linkifyReferences(modalScroll, profile);
     scrollCtrl.reset();
 
     document.documentElement.dataset.modalOpen = "true";
@@ -594,6 +614,7 @@ function initResearchSection(research, getPapers) {
 
   grid.replaceChildren(...research.map((item, idx) => {
     const card = document.createElement("article");
+    card.id = `fig-${idx + 2}`;
     card.dataset.researchCard = item.id;
     card.dataset.reveal = "";
     card.style.setProperty("--stagger", String(idx));
@@ -606,7 +627,7 @@ function initResearchSection(research, getPapers) {
     const reg = document.createElement("span"); reg.textContent = item.regime;
     hdr.append(sec, reg);
 
-    const h3 = document.createElement("h3"); h3.textContent = `${item.letter}. ${item.title}`;
+    const h3 = document.createElement("h3"); h3.textContent = item.title;
 
     const fig = document.createElement("figure");
     const canvas = document.createElement("canvas"); canvas.dataset.sim = item.sim;
@@ -617,12 +638,16 @@ function initResearchSection(research, getPapers) {
     const sum = document.createElement("p"); sum.textContent = item.summary;
 
     card.append(hdr, h3, fig, eq, sum);
-    card.addEventListener("click", () => openModal(item.id, card));
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      openModal(item.id, card);
+    });
     card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(item.id, card); } });
     requestAnimationFrame(() => mountSimulation(canvas, item.sim));
     return card;
   }));
 
+  applyKatex(grid);
   observeReveals(grid);
 }
 
@@ -742,6 +767,7 @@ function createPublicationsController(initialData) {
     if (modalCounter) modalCounter.textContent = `Entry ${index + 1} of ${filteredPapers.length}`;
     if (prevBtn) prevBtn.disabled = index <= 0;
     if (nextBtn) nextBtn.disabled = index >= filteredPapers.length - 1;
+    applyKatex(modal.querySelector('[data-role="modal-scroll"]'));
     scrollCtrl.reset();
     setTimeout(scrollCtrl.refresh, 360);
   }
@@ -997,8 +1023,9 @@ async function bootstrap() {
   renderTimelineAndTalks(timeline);
 
   const pubsController = createPublicationsController(activePubs);
-  initResearchSection(research, pubsController.getPapers);
+  initResearchSection(research, pubsController.getPapers, profile);
   initAuthorDrawer(pubsController, staticPubs?.meta?.authorQuery);
+  linkifyReferences(document.querySelector("main"), profile);
 
   // Mount calibrated Figure 1 with live hover crosshair readout
   const specCanvas = document.querySelector('canvas[data-sim="spectrum"]');
@@ -1009,6 +1036,16 @@ async function bootstrap() {
       onResetReadout: () => { if (readoutEl) readoutEl.textContent = "Hover plot for calibrated (f, h_c, Ω_GW) readout"; },
     });
   }
+
+  const fig1Toggle = document.querySelector('button[data-action="toggle-caption"]');
+  const fig1Caption = document.getElementById("fig1-caption");
+  fig1Toggle?.addEventListener("click", () => {
+    if (!fig1Caption) return;
+    const isCollapsed = fig1Caption.dataset.collapsed === "true";
+    fig1Caption.dataset.collapsed = isCollapsed ? "false" : "true";
+    fig1Toggle.setAttribute("aria-expanded", String(isCollapsed));
+    fig1Toggle.textContent = isCollapsed ? "Show less" : "Read more";
+  });
 
   observeReveals(document);
 

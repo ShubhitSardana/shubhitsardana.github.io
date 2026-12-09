@@ -1,4 +1,75 @@
 {
-  "intro": "Public repositories, analysis pipelines, and reproducibility packages accompanying published manuscripts.",
-  "items": []
+  "intro": "Public repositories, analysis pipelines, and reproducibility packages accompanying published manuscripts, thesis work, and research internships.",
+  "items": [
+    {
+      "id": "solar-wind-gp",
+      "kind": "Repository",
+      "year": 2026,
+      "title": "solar-wind-GP",
+      "paper": "The Indian Pulsar Timing Array Data Release 2: II. Customised Single-Pulsar Noise Analysis and Noise Budget (arXiv:2512.20455)",
+      "tags": ["Python", "InPTA", "Solar Wind GP", "Noise Modeling"],
+      "links": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/ShubhitSardana/solar-wind-GP"
+        }
+      ]
+    },
+    {
+      "id": "pta-cosmology",
+      "kind": "Repository",
+      "year": 2026,
+      "title": "pta-cosmology",
+      "paper": "The Targeted Standard Siren Cosmology with Pulsar Timing Arrays (arXiv:2603.12168)",
+      "tags": ["Python", "PTA", "Standard Sirens", "Cosmology"],
+      "links": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/ShubhitSardana/pta-cosmology"
+        }
+      ]
+    },
+    {
+      "id": "interplanetary-scintillation-3d",
+      "kind": "Master's Thesis",
+      "year": 2026,
+      "title": "interplanetary-scintillation-3d",
+      "context": "Master's Thesis · IISER Bhopal & NCRA–TIFR (Advisors: Dr. Mayuresh Surnis & Dr. M. A. Krishnakumar)",
+      "tags": ["Python", "IPS", "Heliosphere", "PTA Noise"],
+      "links": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/ShubhitSardana/interplanetary-scintillation-3d"
+        }
+      ]
+    },
+    {
+      "id": "pta-priors",
+      "kind": "Repository",
+      "year": 2025,
+      "title": "pta_priors",
+      "paper": "Ensemble noise properties of the European Pulsar Timing Array (arXiv:2409.03661)",
+      "tags": ["Python", "EPTA", "Hierarchical Inference", "Noise Modeling"],
+      "links": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/bvgoncharov/pta_priors"
+        }
+      ]
+    },
+    {
+      "id": "pulsar-search",
+      "kind": "Internship",
+      "year": 2023,
+      "title": "pulsar-search and analysis",
+      "context": "Research Internship · IISER Bhopal (Advisor: Dr. Mayuresh Surnis)",
+      "tags": ["Python", "PRESTO", "Tempo2", "GMRT"],
+      "links": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/ShubhitSardana/pulsar-search"
+        }
+      ]
+    }
+  ]
 }

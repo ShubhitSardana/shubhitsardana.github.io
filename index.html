@@ -26,7 +26,7 @@
         <span data-field="classification">ORCID: 0009-0007-2913-7704 · [astro-ph.CO, astro-ph.HE, astro-ph.IM, gr-qc]</span>
         <time data-field="edition-date">December 2026</time>
       </p>
-      <h1 data-field="paper-title">Listening to Gravity’s Lowest Note</h1>
+      <h1 data-field="paper-title">Listening to Gravity’s Deepest Octave</h1>
       <p data-role="author-line"><span data-field="name">Shubhit Sardana</span><sup>1</sup></p>
       <ul data-role="affiliations" aria-label="Affiliations"></ul>
     </header>
@@ -44,9 +44,17 @@
       </header>
 
       <div data-role="prose-box" data-field="introduction" data-reveal></div>
+    </section>
 
-      
-      <figure data-role="hero-figure" data-reveal>
+    <section id="methods" data-role="methods" aria-labelledby="methods-heading">
+      <header data-role="section-head" data-reveal>
+        <p>Section II</p>
+        <h2 id="methods-heading">II. Methodology</h2>
+      </header>
+
+      <p data-role="section-lead" data-reveal>Gravitational-wave detection across the electromagnetic and timing spectrum requires distinct observational and statistical frameworks depending on the target frequency band. Figure 1 maps this multi-band landscape across fourteen decades in frequency, situating the nanohertz regime probed by pulsar timing arrays (PTAs) alongside space- and ground-based interferometers.</p>
+
+      <figure id="fig-1" data-role="hero-figure" data-reveal>
         <header data-role="figure-head">
           <span>Fig. 1 · Characteristic Strain</span>
           <span>10⁻¹⁰ – 10⁴ Hz · Multi-Band Spectrum</span>
@@ -54,24 +62,29 @@
         <h3>The Gravitational-Wave Landscape</h3>
         <canvas data-sim="spectrum" aria-label="Calibrated gravitational-wave characteristic strain spectrum across fourteen decades in frequency"></canvas>
         <p data-role="plot-readout" data-field="spectrum-readout">
-          <span>Hover plot for calibrated (f, h_c, Ω_GW) readout</span>
-          <span>log₁₀(f / Hz) ∈ [−10, 4] · log₁₀ h_c ∈ [−25, −13]</span>
+          <span>Hover plot for calibrated (<i>f</i>, <i>h<sub>c</sub></i>, &Omega;<sub>GW</sub>) readout</span>
+          <span>log<sub>10</sub>(<i>f</i> / Hz) &isin; [&minus;10, 4] &middot; log<sub>10</sub> <i>h<sub>c</sub></i> &isin; [&minus;25, &minus;13]</span>
         </p>
-        <figcaption>
-          <strong>FIG. 1.</strong> Calibrated gravitational-wave characteristic strain spectrum <i>h<sub>c</sub></i>(<i>f</i>) spanning fourteen decades in frequency (following Moore, Cole &amp; Berry 2015). Detector envelopes show <i>h<sub>n</sub></i>(<i>f</i>)&nbsp;=&nbsp;&radic;(<i>f&thinsp;S<sub>n</sub></i>(<i>f</i>)) from published sensitivity models: current PTAs (EPTA/InPTA-like) and SKA-era PTAs (dashed) with quadratic spindown turn-up, <i>f</i><sup>3/2</sup> white-noise slope, and narrow 1&nbsp;yr<sup>&minus;1</sup> / 2&nbsp;yr<sup>&minus;1</sup> timing-model spikes (Hazboun et&nbsp;al. 2019); LISA 4-yr sensitivity including Galactic white-dwarf confusion noise (Robson, Cornish &amp; Liu 2019); and ground-based interferometers from published ASD curves&mdash;aLIGO design (LIGO-T1800044, solid), Einstein Telescope ET-D (dashed), and 40&nbsp;km Cosmic Explorer (dotted). Overlaid are the nanohertz SMBHB stochastic background <i>h<sub>c</sub></i>(<i>f</i>)&nbsp;=&nbsp;2.5&times;10<sup>&minus;15</sup>(<i>f</i>/yr<sup>&minus;1</sup>)<sup>&minus;2/3</sup> (EPTA+InPTA DR2new fiducial), a scale-invariant cosmological background &Omega;<sub>GW</sub>&nbsp;=&nbsp;10<sup>&minus;9</sup> (<i>h<sub>c</sub></i>&nbsp;&prop;&nbsp;<i>f</i><sup>&minus;1</sup>, <i>H</i><sub>0</sub>&nbsp;=&nbsp;67.4&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup>), a GW150914-like BBH inspiral track (<i>h<sub>c</sub></i>&nbsp;&prop;&nbsp;<i>f</i><sup>&minus;1/6</sup>), and illustrative resolvable continuous-wave (CW) sources.
+        <figcaption id="fig1-caption" data-collapsed="true">
+          <strong>FIG. 1.</strong> Calibrated gravitational-wave characteristic strain spectrum <i>h<sub>c</sub></i>(<i>f</i>) spanning fourteen decades in frequency (following Moore, Cole &amp; Berry 2015). Detector envelopes show <i>h<sub>n</sub></i>(<i>f</i>)&nbsp;=&nbsp;&radic;(<i>f&thinsp;S<sub>n</sub></i>(<i>f</i>)) from published sensitivity models: current PTAs (EPTA/InPTA-like) and SKA-era PTAs (dashed) with quadratic spindown turn-up, <i>f</i><sup>3/2</sup> white-noise slope, and narrow 1&nbsp;yr<sup>&minus;1</sup> / 2&nbsp;yr<sup>&minus;1</sup> timing-model spikes (Hazboun et&nbsp;al. 2019); LISA 4-yr sensitivity including Galactic white-dwarf confusion noise (Robson, Cornish &amp; Liu 2019); and ground-based interferometers from published ASD curves&mdash;aLIGO design (LIGO-T1800044, solid), Einstein Telescope ET-D (dashed), and 40&nbsp;km Cosmic Explorer (dotted). Overlaid are the nanohertz SMBHB stochastic background <i>h<sub>c</sub></i>(<i>f</i>)&nbsp;=&nbsp;2.5&times;10<sup>&minus;15</sup>(<i>f</i>/yr<sup>&minus;1</sup>)<sup>&minus;2/3</sup> (EPTA+InPTA DR2new fiducial), a scale-invariant cosmological background &Omega;<sub>GW</sub>&nbsp;=&nbsp;10<sup>&minus;9</sup> (<i>h<sub>c</sub></i>&nbsp;&prop;&nbsp;<i>f</i><sup>&minus;1</sup>, <i>H</i><sub>0</sub>&nbsp;=&nbsp;67.4&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup>), a GW150914-like BBH inspiral track (<i>h<sub>c</sub></i>&nbsp;&prop;&nbsp;<i>f</i><sup>&minus;1/6</sup>), and illustrative resolvable continuous-wave (CW) sources.<button type="button" data-action="toggle-caption" aria-controls="fig1-caption" aria-expanded="false">Read more</button>
         </figcaption>
       </figure>
+
       <div id="research">
         <h3 data-role="subhead" data-reveal>A. Research Interests</h3>
+        <p data-role="section-lead" data-reveal>My work centers on four interconnected fronts within nanohertz gravitational-wave astrophysics and cosmology, spanning individual continuous-wave emitters, stochastic backgrounds, precision PTA noise modeling, and standard-siren tests of cosmic expansion.</p>
         <p data-role="subhead-note" data-reveal>Note: The animated figures below are conceptual visual representations for illustrative purposes only and are not physically exact numerical simulations. Select any card to view governing equations, notes, and related publications.</p>
         <div data-grid="research" aria-live="polite"></div>
       </div>
+
+      <h3 data-role="subhead" data-reveal>B. Technical Skills</h3>
+      <div data-grid="methods" data-reveal></div>
     </section>
-    
+
     <section id="experience" aria-labelledby="experience-heading">
       <header data-role="section-head" data-reveal>
-        <p>Section II</p>
-        <h2 id="experience-heading">II. Education, Research Experience &amp; Talks</h2>
+        <p>Section III</p>
+        <h2 id="experience-heading">III. Results</h2>
       </header>
       
       <h3 data-role="subhead" data-reveal>A. Education</h3>
@@ -83,19 +96,11 @@
       <h3 id="talks" data-role="subhead" data-reveal>C. Seminars &amp; Consortium Talks</h3>
       <ol data-role="talks" data-list="talks"></ol>
     </section>
-    
-    <section id="methods" data-role="methods" aria-labelledby="methods-heading">
-      <header data-role="section-head" data-reveal>
-        <p>Section III</p>
-        <h2 id="methods-heading">III. Methodology &amp; Technical Experience</h2>
-      </header>
-      <div data-grid="methods" data-reveal></div>
-    </section>
 
     <section id="acknowledgements" aria-labelledby="ack-heading">
       <header data-role="section-head" data-reveal>
         <p>Section IV</p>
-        <h2 id="ack-heading">IV. Acknowledgements &amp; Correspondence</h2>
+        <h2 id="ack-heading">IV. Acknowledgements</h2>
       </header>
 
       <h3 data-role="subhead" data-reveal>A. Collaborators &amp; Advisors</h3>
@@ -125,7 +130,7 @@
     <section id="bibliography" aria-labelledby="bibliography-heading">
       <header data-role="section-head" data-reveal>
         <p>Section V</p>
-        <h2 id="bibliography-heading">V. Bibliography</h2>
+        <h2 id="bibliography-heading">V. References</h2>
         <p>Publication archive and citation record synchronized with INSPIRE-HEP. Click any paper entry below to read its full abstract, author list, and citation details.</p>
       </header>
 
@@ -148,10 +153,10 @@
         </tbody>
       </table>
 
-      <form data-role="pub-controls" data-reveal aria-label="Filter bibliography">
-        <input type="search" name="query" placeholder="Search title, co-author, journal, arXiv ID..." aria-label="Search bibliography">
+      <form data-role="pub-controls" data-reveal aria-label="Filter references">
+        <input type="search" name="query" placeholder="Search title, co-author, journal, arXiv ID..." aria-label="Search references">
         <select name="year" aria-label="Filter by year"><option value="all">All Years</option></select>
-        <select name="sort" aria-label="Sort bibliography">
+        <select name="sort" aria-label="Sort references">
           <option value="date-desc">Newest First</option>
           <option value="citations-desc">Most Cited</option>
           <option value="date-asc">Oldest First</option>

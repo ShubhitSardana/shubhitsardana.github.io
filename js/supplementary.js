@@ -2,7 +2,7 @@
    Supplementary Material — CV Path Sync & Code / Software Archive
    ========================================================================== */
 
-import { observeReveals } from "./chrome.js";
+import { linkifyReferences, observeReveals } from "./chrome.js";
 
 async function loadJSON(path, fallback) {
   try {
@@ -55,6 +55,11 @@ function renderCodes(data) {
       paper.dataset.role = "code-paper";
       paper.textContent = `Paper: ${item.paper}`;
       card.append(paper);
+    } else if (item.context || item.project) {
+      const ctxEl = document.createElement("p");
+      ctxEl.dataset.role = "code-paper";
+      ctxEl.textContent = item.context || item.project;
+      card.append(ctxEl);
     }
 
     if (item.description) {
@@ -111,6 +116,7 @@ async function init() {
   }
 
   renderCodes(codes);
+  linkifyReferences(document.querySelector("main"), profile);
   observeReveals(document);
 }
 

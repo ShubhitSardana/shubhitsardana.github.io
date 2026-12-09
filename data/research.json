@@ -2,12 +2,12 @@
   {
     "id": "continuous-waves",
     "letter": "A",
-    "sectionRef": "Sec. I.A (i)",
+    "sectionRef": "Sec. II.A (i)",
     "regime": "Resolvable Monochromatic Signals",
     "sim": "continuous",
     "title": "Continuous Gravitational Waves",
-    "equation": "h₀ = (2 G⁵/³ / c⁴) · (ℳ⁵/³ (π f_gw)²/³ / D_L)",
-    "caption": "FIG. 2. Unequal-mass SMBHB radiating outgoing retarded quadrupole waves (f_gw = 2 f_orb) alongside the phase-locked Earth term h_E(t) and retarded pulsar term h_P(t − τ_p) with quadrupole-scaled amplitude h₀,P/h₀,E = (f_P/f_E)²/³.",
+    "equation": "$h_0 = (2 G^{5/3} / c^4)\\, \\mathcal{M}^{5/3} (\\pi f_{\\mathrm{gw}})^{2/3} / D_L$",
+    "caption": "FIG. 2. Unequal-mass SMBHB radiating outgoing retarded quadrupole waves ($f_{\\mathrm{gw}} = 2 f_{\\mathrm{orb}}$) alongside the phase-locked Earth term $h_E(t)$ and retarded pulsar term $h_P(t - \\tau_p)$ with quadrupole-scaled amplitude $h_{0,P}/h_{0,E} = (f_P/f_E)^{2/3}$.",
     "summary": "Searching for individually resolvable, quasi-monochromatic continuous gravitational waves from supermassive black hole binaries in PTA datasets and compact rotating emitters.",
     "tags": ["Resolvable SMBH Binaries", "Earth & Pulsar Terms", "Monochromatic Strain", "Targeted Sky Searches", "Parameter Estimation"],
     "details": [
@@ -41,12 +41,12 @@
   {
     "id": "nhz-gravitational-waves",
     "letter": "B",
-    "sectionRef": "Sec. I.A (ii)",
+    "sectionRef": "Sec. II.A (ii)",
     "regime": "1 – 100 nHz Band",
     "sim": "nhz",
     "title": "Nanohertz Gravitational Waves",
-    "equation": "h_c(f) = A_yr · (f / yr⁻¹)^(-2/3)",
-    "caption": "FIG. 3. Inclined unequal-mass SMBHB orbiting its shared barycenter (m₁r₁ = m₂r₂), warping an ambient spacetime lattice with outgoing two-armed quadrupole wavefronts (f_gw = 2 f_orb ~ 1–100 nHz) and 1/r far-zone decay.",
+    "equation": "$h_c(f) = A_{\\mathrm{yr}}\\, (f / \\mathrm{yr}^{-1})^{-2/3}$",
+    "caption": "FIG. 3. Inclined unequal-mass SMBHB orbiting its shared barycenter ($m_1 r_1 = m_2 r_2$), warping an ambient spacetime lattice with outgoing two-armed quadrupole wavefronts ($f_{\\mathrm{gw}} = 2 f_{\\mathrm{orb}} \\sim 1\\text{--}100~\\mathrm{nHz}$) and $1/r$ far-zone decay.",
     "summary": "Characterizing the nanohertz stochastic gravitational-wave background, SMBHB population signatures, and spectral discriminants between astrophysical and primordial origins.",
     "tags": ["1–100 nHz Spectrum", "Stochastic GW Background", "SMBHB Evolution", "Ensemble Prior Inference", "Spectral Shape"],
     "details": [
@@ -85,16 +85,16 @@
   {
     "id": "pulsar-timing-arrays",
     "letter": "C",
-    "sectionRef": "Sec. I.A (iii)",
+    "sectionRef": "Sec. II.A (iii)",
     "regime": "Galactic-Scale Detector",
     "sim": "pta",
     "title": "Pulsar Timing Arrays (PTAs)",
-    "equation": "Γ_ab(ξ) = ½ − ¼x + (3/2)x ln(x)  [a ≠ b],  x = (1 − cos ξ)/2",
-    "caption": "FIG. 4. Millisecond pulsar array streaming constant-c radio pulses to the solar system barycenter with highlighted pair separation ξ, synchronized to the calibrated Hellings–Downs curve Γ(ξ) (open circle: Γ_ab(0⁺) = 0.5) and (sin ξ)⁻¹/²-weighted angular bins.",
+    "equation": "$\\Gamma_{ab}(\\xi) = \\tfrac{1}{2} - \\tfrac{1}{4}x + \\tfrac{3}{2}x\\ln x \\;\\; [a \\neq b],\\;\\; x = \\tfrac{1}{2}(1 - \\cos\\xi)$",
+    "caption": "FIG. 4. Millisecond pulsar array streaming constant-$c$ radio pulses to the solar system barycenter with highlighted pair separation $\\xi$, synchronized to the calibrated Hellings–Downs curve $\\Gamma(\\xi)$ (open circle: $\\Gamma_{ab}(0^+) = 0.5$) and $(\\sin\\xi)^{-1/2}$-weighted angular bins.",
     "summary": "Precision pulsar timing, ensemble red-noise modeling, solar-wind Gaussian processes, and interplanetary scintillation studies to sharpen PTA sensitivity.",
     "tags": ["Hellings–Downs Curve", "Ensemble Noise Models", "Solar Wind GPs", "Interplanetary Scintillation", "EPTA · InPTA · IPTA"],
     "details": [
-      "Pulsar Timing Arrays convert dozens of galactic millisecond pulsars into a kiloparsec-scale gravitational-wave detector. An isotropic gravitational-wave background imprints correlated timing residuals following the quadrupolar Hellings–Downs curve Γ(ξ) versus angular separation ξ—distinguishing gravitational waves from monopolar clock drifts or dipolar ephemeris systematics.",
+      "Pulsar Timing Arrays convert dozens of galactic millisecond pulsars into a kiloparsec-scale gravitational-wave detector. An isotropic gravitational-wave background imprints correlated timing residuals following the quadrupolar Hellings–Downs curve $\\Gamma(\\xi)$ versus angular separation $\\xi$—distinguishing gravitational waves from monopolar clock drifts or dipolar ephemeris systematics.",
       "Unbiased gravitational-wave inference demands rigorous modeling of intrinsic achromatic pulsar spin noise, chromatic dispersion measure (DM) variations through the interstellar medium, and time-variable solar-wind electron density.",
       "My work spans hierarchical ensemble noise properties in EPTA DR2+, solar-wind Gaussian processes in single-pulsar noise budgets for InPTA DR2, and using Interplanetary Scintillation (IPS) observations to constrain the heliospheric PTA noise budget."
     ],
@@ -124,18 +124,18 @@
   {
     "id": "cosmology",
     "letter": "D",
-    "sectionRef": "Sec. I.A (iv)",
+    "sectionRef": "Sec. II.A (iv)",
     "regime": "Standard Sirens & Early Universe",
     "sim": "cosmology",
     "title": "Cosmology",
-    "equation": "Ω_GW(f) = (2π² / 3 H₀²) · f² h_c²(f)",
-    "caption": "FIG. 5. Cosmological GW regimes: (I) FLRW expansion a(t) redshifting (λ_gw ∝ a) and Hubble-damping (h ∝ a⁻¹) tensor waves; (II) first-order phase-transition bubble collisions (v_w < c) sourcing GW shocks; and (III) a Kibble–Turok Nambu–Goto cosmic string loop firing beamed cusp bursts (f⁻⁴/³) as tips reach v → c.",
-    "summary": "Developing targeted standard-siren cosmology with PTAs to constrain H₀ and Ω_M, alongside early-universe gravitational-wave probes.",
-    "tags": ["Targeted Standard Sirens", "Hubble Constant (H₀)", "Ω_M Constraints", "Early-Universe Phase Transitions", "Cosmic Strings"],
+    "equation": "$\\Omega_{\\mathrm{GW}}(f) = (2\\pi^2 / 3 H_0^2)\\, f^2 h_c^2(f)$",
+    "caption": "FIG. 5. Cosmological GW regimes: (I) FLRW expansion $a(t)$ redshifting ($\\lambda_{\\mathrm{gw}} \\propto a$) and Hubble-damping ($h \\propto a^{-1}$) tensor waves; (II) first-order phase-transition bubble collisions ($v_w < c$) sourcing GW shocks; and (III) a Kibble–Turok Nambu–Goto cosmic string loop firing beamed cusp bursts ($f^{-4/3}$) as tips reach $v \\to c$.",
+    "summary": "Developing targeted standard-siren cosmology with PTAs to constrain $H_0$ and $\\Omega_{\\mathrm{M}}$, alongside early-universe gravitational-wave probes.",
+    "tags": ["Targeted Standard Sirens", "Hubble Constant ($H_0$)", "$\\Omega_{\\mathrm{M}}$ Constraints", "Early-Universe Phase Transitions", "Cosmic Strings"],
     "details": [
-      "Gravitational waves provide direct, distance-ladder-free luminosity distances governed purely by general relativity. Pairing individually resolved nanohertz continuous-wave SMBHBs with host-galaxy redshifts turns PTAs into targeted standard sirens capable of constraining the Hubble constant H₀ and matter density Ω_M.",
+      "Gravitational waves provide direct, distance-ladder-free luminosity distances governed purely by general relativity. Pairing individually resolved nanohertz continuous-wave SMBHBs with host-galaxy redshifts turns PTAs into targeted standard sirens capable of constraining the Hubble constant $H_0$ and matter density $\\Omega_{\\mathrm{M}}$.",
       "In 'The Targeted Standard Siren Cosmology with Pulsar Timing Arrays' (arXiv:2603.12168), we analyze parameter-estimation prospects, distance–inclination degeneracies, and array baselines needed to measure cosmic expansion with targeted SMBHB candidates.",
-      "On primordial scales, because the universe is transparent to gravity well before recombination, multi-band Ω_GW(f) observations also probe inflation, scalar-induced gravitational waves, topological defects, and cosmological phase transitions."
+      "On primordial scales, because the universe is transparent to gravity well before recombination, multi-band $\\Omega_{\\mathrm{GW}}(f)$ observations also probe inflation, scalar-induced gravitational waves, topological defects, and cosmological phase transitions."
     ],
     "relatedPapers": [
       {

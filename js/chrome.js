@@ -4,11 +4,11 @@
 
 const PAPER_SECTIONS = [
   { id: "abstract", label: "Abstract" },
-  { id: "introduction", label: "I. Intro" },
-  { id: "experience", label: "II. Record" },
-  { id: "methods", label: "III. Methods" },
-  { id: "acknowledgements", label: "IV. Ack." },
-  { id: "bibliography", label: "V. Bibliography" },
+  { id: "introduction", label: "I. Introduction" },
+  { id: "methods", label: "II. Methodology" },
+  { id: "experience", label: "III. Results" },
+  { id: "acknowledgements", label: "IV. Acknowledgements" },
+  { id: "bibliography", label: "V. References" },
 ];
 
 export const prefersReducedMotion = () =>
@@ -76,7 +76,7 @@ function mountChrome() {
     ).join("");
     const supplHtml = `<li><a href="supplementary.html" data-role="suppl-link"${
       page === "supplementary" ? ' aria-current="page"' : ""
-    }>Suppl.</a></li>`;
+    }>Supplementary</a></li>`;
 
     header.innerHTML = `
       <nav aria-label="Manuscript sections">
@@ -232,6 +232,112 @@ export function showToast(message, duration = 2400) {
   toast.dataset.visible = "true";
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.dataset.visible = "false"; }, duration);
+}
+
+const SECTION_HASH_MAP = {
+  I: "#introduction",
+  II: "#methods",
+  III: "#experience",
+  IV: "#acknowledgements",
+  V: "#bibliography",
+};
+
+const XREF_SKIP_SELECTOR = "a, button, code, pre, script, style, textarea, input, select, svg, .katex, header, h1, h2, h3, [data-role='paper-modal-bibtex'], [data-role='authors'], [data-role='pub-meta'], ol[data-role='pub-list'], figcaption strong";
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function linkifyReferences(root, profile = null) {
+  if (!root || !profile) return;
+  const pagePrefix = (document.body.dataset.page || "paper") === "paper" ? "" : "index.html";
+  const collabs = (profile?.acknowledgements?.collaborators || []).filter((c) => c?.name && c?.url);
+
+  const collabPatterns = collabs.map((c) => {
+    const core = c.name.replace(/^(?:Dr|Prof)\.?\s+/i, "").trim();
+    const pattern = `(?:(?:Dr|Prof)\\.?\\s+)?${escapeRegExp(core)}`;
+    return { regex: new RegExp(`\\b${pattern}\\b`), url: c.url };
+  });
+
+  const parts = [
+    "\\barXiv:(?:\\d{4}\\.\\d{4,5}|[a-z-]+(?:\\.[a-z-]+)?\\/\\d{7})\\b",
+    "\\b(?:Figure|Fig\\.)\\s+[1-5]\\b",
+    "\\bSection\\s+(?:V|IV|III|II|I)\\b",
+    ...collabPatterns.map((c) => `\\b${c.regex.source}\\b`),
+  ];
+  const masterRe = new RegExp(`(${parts.join("|")})`, "g");
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue || !masterRe.test(node.nodeValue)) {
+        masterRe.lastIndex = 0;
+        return NodeFilter.FILTER_REJECT;
+      }
+      masterRe.lastIndex = 0;
+      const parent = node.parentElement;
+      if (!parent || parent.closest(XREF_SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+
+  const textNodes = [];
+  let cur;
+  while ((cur = walker.nextNode())) textNodes.push(cur);
+
+  textNodes.forEach((node) => {
+    const text = node.nodeValue;
+    masterRe.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    let match;
+
+    while ((match = masterRe.exec(text))) {
+      const token = match[0];
+      if (match.index > last) frag.append(document.createTextNode(text.slice(last, match.index)));
+
+      const a = document.createElement("a");
+      let handled = false;
+
+      if (token.startsWith("arXiv:")) {
+        const id = token.slice(6);
+        a.href = `https://arxiv.org/abs/${id}`;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.dataset.xref = "external";
+        handled = true;
+      } else if (/^(Figure|Fig\.)\s+[1-5]$/.test(token)) {
+        const num = token.match(/[1-5]$/)[0];
+        a.href = `${pagePrefix}#fig-${num}`;
+        a.dataset.xref = "internal";
+        handled = true;
+      } else if (/^Section\s+(V|IV|III|II|I)$/.test(token)) {
+        const sec = token.replace(/^Section\s+/, "");
+        a.href = `${pagePrefix}${SECTION_HASH_MAP[sec]}`;
+        a.dataset.xref = "internal";
+        handled = true;
+      } else {
+        const hit = collabPatterns.find((c) => new RegExp(`^${c.regex.source}$`).test(token));
+        if (hit) {
+          a.href = hit.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.dataset.xref = "person";
+          handled = true;
+        }
+      }
+
+      if (handled) {
+        a.textContent = token;
+        frag.append(a);
+      } else {
+        frag.append(document.createTextNode(token));
+      }
+      last = match.index + token.length;
+    }
+
+    if (last < text.length) frag.append(document.createTextNode(text.slice(last)));
+    node.replaceWith(frag);
+  });
 }
 
 window.addEventListener("pageshow", () => { delete document.body.dataset.leaving; });
