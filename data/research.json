@@ -1,13 +1,13 @@
 [
-  {
+{
     "id": "continuous-waves",
     "letter": "A",
-    "sectionRef": "Sec. II.A (i)",
+    "sectionRef": "Research · (i)",
     "regime": "Resolvable Monochromatic Signals",
     "sim": "continuous",
     "title": "Continuous Gravitational Waves",
     "equation": "$h_0 = (2 G^{5/3} / c^4)\\, \\mathcal{M}^{5/3} (\\pi f_{\\mathrm{gw}})^{2/3} / D_L$",
-    "caption": "FIG. 2. Unequal-mass SMBHB radiating outgoing retarded quadrupole waves ($f_{\\mathrm{gw}} = 2 f_{\\mathrm{orb}}$) alongside the phase-locked Earth term $h_E(t)$ and retarded pulsar term $h_P(t - \\tau_p)$ with quadrupole-scaled amplitude $h_{0,P}/h_{0,E} = (f_P/f_E)^{2/3}$.",
+    "caption": "FIG. 2. Unequal-mass SMBHB warping a 2D spacetime lattice with outgoing $1/r$ quadrupole waves ($f_{\\mathrm{gw}} = 2 f_{\\mathrm{orb}}$) driving a phase-locked Earth tidal ring, alongside the Earth term $h_E(t)$, retarded pulsar term $h_P(t - \\tau_p)$ ($h_{0,P}/h_{0,E} = (f_P/f_E)^{2/3}$), and PTA differential response $\\Delta h(t)$.",
     "summary": "Searching for individually resolvable, quasi-monochromatic continuous gravitational waves from supermassive black hole binaries in PTA datasets and compact rotating emitters.",
     "tags": ["Resolvable SMBH Binaries", "Earth & Pulsar Terms", "Monochromatic Strain", "Targeted Sky Searches", "Parameter Estimation"],
     "details": [
@@ -41,12 +41,12 @@
   {
     "id": "nhz-gravitational-waves",
     "letter": "B",
-    "sectionRef": "Sec. II.A (ii)",
+    "sectionRef": "Research · (ii)",
     "regime": "1 – 100 nHz Band",
     "sim": "nhz",
-    "title": "Nanohertz Gravitational Waves",
+    "title": "Stochastic Nanohertz Gravitational Waves",
     "equation": "$h_c(f) = A_{\\mathrm{yr}}\\, (f / \\mathrm{yr}^{-1})^{-2/3}$",
-    "caption": "FIG. 3. Inclined unequal-mass SMBHB orbiting its shared barycenter ($m_1 r_1 = m_2 r_2$), warping an ambient spacetime lattice with outgoing two-armed quadrupole wavefronts ($f_{\\mathrm{gw}} = 2 f_{\\mathrm{orb}} \\sim 1\\text{--}100~\\mathrm{nHz}$) and $1/r$ far-zone decay.",
+    "caption": "FIG. 3. Stochastic spacetime sheet perturbed by an ensemble of inspiraling SMBHBs, alongside the PTA characteristic strain sensitivity ($10^{-10}\\text{--}10^{-7}~\\mathrm{Hz}$, showing $1~\\mathrm{yr}^{-1}$ and $2~\\mathrm{yr}^{-1}$ orbital sensitivity losses), individual binary contributors, and the integrated SGWB power law $h_c(f) = A_{\\mathrm{yr}}(f/\\mathrm{yr}^{-1})^{-2/3}$ for $f \\ge 10^{-9}~\\mathrm{Hz}$.",
     "summary": "Characterizing the nanohertz stochastic gravitational-wave background, SMBHB population signatures, and spectral discriminants between astrophysical and primordial origins.",
     "tags": ["1–100 nHz Spectrum", "Stochastic GW Background", "SMBHB Evolution", "Ensemble Prior Inference", "Spectral Shape"],
     "details": [
@@ -85,7 +85,7 @@
   {
     "id": "pulsar-timing-arrays",
     "letter": "C",
-    "sectionRef": "Sec. II.A (iii)",
+    "sectionRef": "Research · (iii)",
     "regime": "Galactic-Scale Detector",
     "sim": "pta",
     "title": "Pulsar Timing Arrays (PTAs)",
@@ -124,7 +124,7 @@
   {
     "id": "cosmology",
     "letter": "D",
-    "sectionRef": "Sec. II.A (iv)",
+    "sectionRef": "Research · (iv)",
     "regime": "Standard Sirens & Early Universe",
     "sim": "cosmology",
     "title": "Cosmology",

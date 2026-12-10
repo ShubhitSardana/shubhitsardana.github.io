@@ -6,12 +6,13 @@ Styled as an archival physics preprint, the site presents my research in nanoher
 
 ## Structure
 
-- `index.html`, `supplementary.html` — Main manuscript and supplementary CV & code archive pages
-- `css/` — Archival paper & dark observatory themes (`paper.css`, `animations.css`)
+- `index.html`, `supplementary.html` — Main portfolio view (with embedded Extras: CV & codes) and standalone CV & code archive fallback page
+- `css/` — Archival paper & dark observatory themes and motion transitions (`paper.css`, `animations.css`)
 - `js/` — Interactive canvas simulations (`physics-canvas.js`), navigation/theming (`chrome.js`), and page controllers (`site.js`, `supplementary.js`)
-- `data/` — Profile, research topics, timeline, code repositories, and publication metadata (`*.json`)
+- `data/` — Profile, research topics, academic record, code repositories, and publication metadata (`*.json`)
+- `assets/pdf/` — Curriculum Vitae PDF
 - `scripts/fetch-inspire.mjs` — Automated INSPIRE-HEP publication & citation sync (via `.github/workflows/deploy.yml`)
 
 ## License
 
-See [LICENSE.txt](LICENSE).
+See [LICENSE.txt](LICENSE.txt).

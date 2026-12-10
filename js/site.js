@@ -1,9 +1,10 @@
 /* ==========================================================================
-   Full Manuscript Controller + Hidden On-Demand INSPIRE-HEP Sync
+   Portfolio Controller + Hidden On-Demand INSPIRE-HEP Sync
    ========================================================================== */
 
-import { linkifyReferences, observeReveals, prefersReducedMotion, showToast } from "./chrome.js";
+import { enhanceDropdown, linkifyReferences, observeReveals, prefersReducedMotion, showToast, switchMainView, syncChromeFromProfile, syncDropdown } from "./chrome.js";
 import { mountSimulation } from "./physics-canvas.js";
+import { renderExtrasContent } from "./supplementary.js";
 
 const CACHE_KEY = "inspire_live_cache_v4";
 const LIVE_REFRESH_MS = 10 * 60 * 1000;
@@ -202,10 +203,10 @@ function applyScrollCap(listEl, visibleCount = 3.35) {
     const fraction = visibleCount - fullCount;
     let total = 0;
     for (let i = 0; i < fullCount; i += 1) {
-      total += items[i].getBoundingClientRect().height + gap;
+      total += items[i].offsetHeight + gap;
     }
     if (items[fullCount]) {
-      total += items[fullCount].getBoundingClientRect().height * fraction;
+      total += items[fullCount].offsetHeight * fraction;
     }
     listEl.dataset.scrollable = "true";
     listEl.style.maxHeight = `${Math.ceil(total)}px`;
@@ -216,6 +217,7 @@ function applyScrollCap(listEl, visibleCount = 3.35) {
   if (!listEl.dataset.scrollCapBound) {
     listEl.dataset.scrollCapBound = "true";
     window.addEventListener("resize", updateHeight, { passive: true });
+    window.addEventListener("page:zoom", () => requestAnimationFrame(updateHeight));
   }
 }
 
@@ -329,29 +331,97 @@ const PROFILE_ICONS = {
 
 function renderProfile(profile) {
   if (!profile) return;
-  const setText = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
+  syncChromeFromProfile(profile);
+  const setText = (sel, val) => {
+    if (!val) return;
+    document.querySelectorAll(sel).forEach((el) => { el.textContent = val; });
+  };
 
   setText('[data-field="classification"]', profile.classification);
   setText('[data-field="edition-date"]', profile.editionDate);
   setText('[data-field="paper-title"]', profile.paperTitle);
   setText('[data-field="name"]', profile.name);
   setText('[data-field="keywords"]', `Keywords: ${profile.keywords}`);
-  setText('[data-field="abstract"]', profile.abstract);
-  setText('[data-field="ack-intro"]', profile.acknowledgements?.intro);
+  setText('[data-field="about"]', profile.about);
+  setText('[data-field="research-lead"]', profile.researchLead);
+  setText('[data-field="research-interests-intro"]', profile.researchInterestsIntro);
+  setText('[data-field="research-interests-note"]', profile.researchInterestsNote);
+  setText('[data-field="publications-intro"]', profile.publicationsIntro);
+  setText('[data-field="collaborators-intro"]', profile.collaborators?.intro);
   setText('[data-field="contact-note"]', profile.contactNote);
   setText('[data-field="email-display"]', profile.email);
+  setText('[data-field="page-brand"]', profile.pageBrandLabel || `${profile.name} · Portfolio`);
+  setText('[data-field="running-title"]', [profile.shortAuthor || profile.name, profile.paperTitle].filter(Boolean).join(" · "));
+  setText('[data-field="footer-running"]', profile.footerRunningLabel || profile.editionDate);
+
+  if (profile.sections) {
+    const pfx = profile.sectionPrefixes || {};
+    const fmt = (key) => [pfx[key], profile.sections[key]].filter(Boolean).join(" ");
+    setText('#about-heading', fmt("about"));
+    setText('#research-heading', fmt("research"));
+    setText('#research-interests-heading', fmt("researchInterests"));
+    setText('#skills-heading', fmt("skills"));
+    setText('#experience-heading', fmt("experience"));
+    setText('#education-heading', fmt("education"));
+    setText('#research-exp-heading', fmt("researchExperience"));
+    setText('#talks-heading', fmt("talks"));
+    setText('#contact-heading', fmt("contact"));
+    setText('#collaborators-heading', fmt("collaborators"));
+    setText('#publications-heading', fmt("publications"));
+    setText('[data-field="running-sub-research"]', profile.sections.researchInterests);
+    setText('[data-field="running-sec-3"]', `${profile.sections.skills} & ${profile.sections.experience}`);
+    setText('[data-field="running-sec-4"]', `${profile.sections.talks}, ${profile.sections.contact} & ${profile.sections.collaborators}`);
+    setText('[data-field="running-sec-5"]', profile.sections.publications);
+  }
+
+  if (profile.sectionKickers) {
+    setText('[data-field="kicker-research"]', profile.sectionKickers.research);
+    setText('[data-field="kicker-experience"]', profile.sectionKickers.experience);
+    setText('[data-field="kicker-contact"]', profile.sectionKickers.contact);
+    setText('[data-field="kicker-collaborators"]', profile.sectionKickers.collaborators);
+    setText('[data-field="kicker-publications"]', profile.sectionKickers.publications);
+  }
+
+  if (profile.inspireId) {
+    const inspireLink = document.querySelector('[data-field="inspire-link"]');
+    if (inspireLink) {
+      inspireLink.href = `https://inspirehep.net/authors/${profile.inspireId}`;
+      inspireLink.textContent = `INSPIRE-HEP · ${profile.inspireId}`;
+    }
+    setText('[data-field="drawer-status"]', `Author ID: ${profile.inspireId} · Ready to fetch latest INSPIRE-HEP records.`);
+  }
+
+  if (profile.figure1) {
+    setText('[data-field="fig1-badge"]', profile.figure1.badge);
+    setText('[data-field="fig1-range"]', profile.figure1.rangeLabel);
+    setText('[data-field="fig1-title"]', profile.figure1.title);
+    setText('[data-field="fig1-bounds"]', profile.figure1.axisBounds);
+    setText('[data-field="spectrum-readout"] span:first-child', profile.figure1.readoutPrompt);
+
+    const fig1CapEl = document.getElementById("fig1-caption");
+    if (fig1CapEl && profile.figure1.caption) {
+      const strong = document.createElement("strong");
+      strong.textContent = "FIG. 1.";
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.dataset.action = "toggle-caption";
+      toggleBtn.setAttribute("aria-controls", "fig1-caption");
+      const isCollapsed = fig1CapEl.dataset.collapsed !== "false";
+      fig1CapEl.dataset.collapsed = String(isCollapsed);
+      toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
+      toggleBtn.textContent = isCollapsed ? "Read more" : "Show less";
+      fig1CapEl.replaceChildren(strong, document.createTextNode(` ${profile.figure1.caption}`), toggleBtn);
+      applyKatex(fig1CapEl);
+    }
+  }
 
   document.querySelectorAll('[data-field="cv-link"]').forEach((cvLink) => {
     if (profile.cvPath) cvLink.href = profile.cvPath;
   });
 
-  const emailLink = document.querySelector('[data-field="email-link"]');
-  if (emailLink && profile.email) emailLink.href = `mailto:${profile.email}`;
-
   document.querySelector('button[data-action="copy-email"]')?.addEventListener("click", () => {
     if (profile.email) copyText(profile.email, `Copied ${profile.email}`);
   });
-  document.querySelector('button[data-action="print-paper"]')?.addEventListener("click", () => window.print());
 
   const affList = document.querySelector('ul[data-role="affiliations"]');
   if (affList && Array.isArray(profile.affiliations)) {
@@ -360,30 +430,30 @@ function renderProfile(profile) {
     }));
   }
 
-  const introBox = document.querySelector('[data-field="introduction"]');
-  if (introBox && Array.isArray(profile.introduction)) {
-    introBox.replaceChildren(...profile.introduction.map((para) => {
-      const p = document.createElement("p"); p.textContent = para; return p;
-    }));
-    applyKatex(introBox);
-  }
+  const researchLeadEl = document.querySelector('[data-field="research-lead"]');
+  if (researchLeadEl) applyKatex(researchLeadEl);
 
-  const methodsGrid = document.querySelector('[data-grid="methods"]');
-  if (methodsGrid && Array.isArray(profile.methods)) {
-    methodsGrid.replaceChildren(...profile.methods.map((grp) => {
+  const skillsGrid = document.querySelector('[data-grid="skills"]');
+  if (skillsGrid && Array.isArray(profile.skills)) {
+    skillsGrid.replaceChildren(...profile.skills.map((grp, idx) => {
       const art = document.createElement("article");
+      art.dataset.reveal = "";
+      art.style.setProperty("--stagger", String(Math.min(idx, 5)));
       const h3 = document.createElement("h3"); h3.textContent = grp.title;
       const ul = document.createElement("ul");
       grp.items.forEach((txt) => { const li = document.createElement("li"); li.textContent = txt; ul.append(li); });
       art.append(h3, ul);
       return art;
     }));
+    observeReveals(skillsGrid, { animateInView: true });
   }
 
   const collabGrid = document.querySelector('ul[data-role="collab-grid"]');
-  if (collabGrid && Array.isArray(profile.acknowledgements?.collaborators)) {
-    collabGrid.replaceChildren(...profile.acknowledgements.collaborators.map((c) => {
+  if (collabGrid && Array.isArray(profile.collaborators?.items)) {
+    collabGrid.replaceChildren(...profile.collaborators.items.map((c, idx) => {
       const li = document.createElement("li");
+      li.dataset.reveal = "";
+      li.style.setProperty("--stagger", String(Math.min(idx, 5)));
       const name = document.createElement("strong");
       const href = typeof c.url === "string" ? c.url.trim() : "";
       if (href) {
@@ -401,6 +471,7 @@ function renderProfile(profile) {
       li.append(name, role, aff);
       return li;
     }));
+    observeReveals(collabGrid, { animateInView: true });
   }
 
   const contactMetaEl = document.querySelector('dl[data-role="contact-meta"]');
@@ -484,7 +555,7 @@ function renderTimelineAndTalks(timeline) {
     }));
     applyKatex(expList);
     observeReveals(expList);
-    applyScrollCap(expList, 3.35);
+    applyScrollCap(expList, 4.25);
   }
 
   const talksList = document.querySelector('ol[data-list="talks"]');
@@ -501,12 +572,12 @@ function renderTimelineAndTalks(timeline) {
       return li;
     }));
     observeReveals(talksList);
-    applyScrollCap(talksList, 3.35);
+    applyScrollCap(talksList, 4.2);
   }
 }
 
 /* --------------------------------------------------------------------------
-   Section II: Research Grid & Jump-Free Modal
+   Research Grid & Jump-Free Modal
    -------------------------------------------------------------------------- */
 function initResearchSection(research, getPapers, profile) {
   const grid = document.querySelector('div[data-grid="research"]');
@@ -579,9 +650,9 @@ function initResearchSection(research, getPapers, profile) {
       papersUl.replaceChildren(...related.map((p) => {
         const li = document.createElement("li");
         const a = document.createElement("a");
-        const href = p.url || "#bibliography";
+        const href = p.url || "#publications";
         a.href = href;
-        if (href !== "#bibliography") {
+        if (href !== "#publications") {
           a.target = "_blank";
           a.rel = "noopener noreferrer";
         }
@@ -652,7 +723,7 @@ function initResearchSection(research, getPapers, profile) {
 }
 
 /* --------------------------------------------------------------------------
-   Section VII: Bibliography, Citation Summary & Paper Abstract Modal
+   Publications, Citation Summary & Paper Abstract Modal
    -------------------------------------------------------------------------- */
 function createPublicationsController(initialData) {
   let activeData = initialData;
@@ -660,6 +731,7 @@ function createPublicationsController(initialData) {
   let activePaperIndex = -1;
   let lastTrigger = null;
   let switchTimer = null;
+  let hasRenderedOnce = false;
 
   const form = document.querySelector('form[data-role="pub-controls"]');
   const list = document.querySelector('ol[data-role="pub-list"]');
@@ -803,7 +875,7 @@ function createPublicationsController(initialData) {
     switchTimer = setTimeout(() => {
       populatePaperModal(nextIndex);
       requestAnimationFrame(() => { delete modalContent.dataset.switching; });
-    }, 150);
+    }, 300);
   }
 
   closeBtn?.addEventListener("click", closePaperModal);
@@ -879,6 +951,7 @@ function createPublicationsController(initialData) {
     yearSelect.innerHTML = '<option value="all">All Years</option>';
     years.forEach((y) => { const opt = document.createElement("option"); opt.value = String(y); opt.textContent = String(y); yearSelect.append(opt); });
     if ([...yearSelect.options].some((o) => o.value === prev)) yearSelect.value = prev;
+    syncDropdown(yearSelect);
   }
 
   function render(preservePaperId = null) {
@@ -919,8 +992,9 @@ function createPublicationsController(initialData) {
     }
 
     list.replaceChildren(...filteredPapers.map((p, i) => buildRef(p, i)));
-    observeReveals(list);
-    applyScrollCap(list, 2.35);
+    observeReveals(list, { animateInView: hasRenderedOnce });
+    hasRenderedOnce = true;
+    applyScrollCap(list, 4.35);
   }
 
   form?.addEventListener("submit", (e) => e.preventDefault());
@@ -928,6 +1002,8 @@ function createPublicationsController(initialData) {
   yearSelect?.addEventListener("change", () => render());
   sortSelect?.addEventListener("change", () => render());
 
+  if (yearSelect) enhanceDropdown(yearSelect);
+  if (sortSelect) enhanceDropdown(sortSelect, { align: "right" });
   hydrateYears();
   render();
 
@@ -1007,14 +1083,15 @@ function initAuthorDrawer(pubsController, initialQuery) {
 }
 
 /* --------------------------------------------------------------------------
-   Bootstrap Full Manuscript
+   Bootstrap Portfolio
    -------------------------------------------------------------------------- */
 async function bootstrap() {
-  const [profile, research, timeline, staticPubs] = await Promise.all([
+  const [profile, research, timeline, staticPubs, codes] = await Promise.all([
     loadJSON("data/profile.json", null),
     loadJSON("data/research.json", []),
     loadJSON("data/timeline.json", { education: [], experience: [], talks: [] }),
     loadJSON("data/publications.json", { meta: {}, papers: [] }),
+    loadJSON("data/codes.json", { items: [] }),
   ]);
 
   const { data: activePubs, needsLiveRefresh } = getFreshCachedPublications(staticPubs);
@@ -1027,30 +1104,101 @@ async function bootstrap() {
   initAuthorDrawer(pubsController, staticPubs?.meta?.authorQuery);
   linkifyReferences(document.querySelector("main"), profile);
 
+  const extrasView = document.querySelector('section[data-view="extras"]');
+  if (extrasView) {
+    renderExtrasContent(extrasView, profile, codes, { immediateReveal: true, prefetchCv: true });
+    linkifyReferences(extrasView, profile);
+  }
+
   // Mount calibrated Figure 1 with live hover crosshair readout
   const specCanvas = document.querySelector('canvas[data-sim="spectrum"]');
   const readoutEl = document.querySelector('[data-field="spectrum-readout"] span:first-child');
+  const defaultReadoutPrompt = profile?.figure1?.readoutPrompt || "Hover plot for calibrated (f, h_c, Ω_GW) readout";
   if (specCanvas) {
     mountSimulation(specCanvas, "spectrum", {
       onReadout: (txt) => { if (readoutEl) readoutEl.textContent = txt; },
-      onResetReadout: () => { if (readoutEl) readoutEl.textContent = "Hover plot for calibrated (f, h_c, Ω_GW) readout"; },
+      onResetReadout: () => { if (readoutEl) readoutEl.textContent = defaultReadoutPrompt; },
     });
   }
 
   const fig1Toggle = document.querySelector('button[data-action="toggle-caption"]');
   const fig1Caption = document.getElementById("fig1-caption");
+  let captionAnimToken = 0;
+  let captionEndTimer = null;
+  let activeTransitionListener = null;
+
+  const getCollapsedCaptionHeight = (el) => {
+    const cs = getComputedStyle(el);
+    const fontSize = Number.parseFloat(cs.fontSize) || 14.5;
+    const lineHeight = Number.parseFloat(cs.lineHeight) || fontSize * 1.54;
+    return Math.round(lineHeight * 3 * 100) / 100;
+  };
+
   fig1Toggle?.addEventListener("click", () => {
     if (!fig1Caption) return;
     const isCollapsed = fig1Caption.dataset.collapsed === "true";
-    fig1Caption.dataset.collapsed = isCollapsed ? "false" : "true";
-    fig1Toggle.setAttribute("aria-expanded", String(isCollapsed));
-    fig1Toggle.textContent = isCollapsed ? "Show less" : "Read more";
+    const nextCollapsed = !isCollapsed;
+
+    if (activeTransitionListener) {
+      fig1Caption.removeEventListener("transitionend", activeTransitionListener);
+      activeTransitionListener = null;
+    }
+    clearTimeout(captionEndTimer);
+    captionAnimToken += 1;
+    const token = captionAnimToken;
+
+    if (prefersReducedMotion()) {
+      fig1Caption.style.maxHeight = "";
+      delete fig1Caption.dataset.animating;
+      fig1Caption.dataset.collapsed = String(nextCollapsed);
+      fig1Toggle.setAttribute("aria-expanded", String(!nextCollapsed));
+      fig1Toggle.textContent = nextCollapsed ? "Read more" : "Show less";
+      return;
+    }
+
+    const startPx = fig1Caption.clientHeight;
+    const collapsedPx = getCollapsedCaptionHeight(fig1Caption);
+
+    fig1Caption.style.maxHeight = `${startPx}px`;
+    fig1Caption.dataset.animating = "true";
+    void fig1Caption.offsetHeight;
+
+    fig1Caption.dataset.collapsed = String(nextCollapsed);
+    fig1Toggle.setAttribute("aria-expanded", String(!nextCollapsed));
+    fig1Toggle.textContent = nextCollapsed ? "Read more" : "Show less";
+
+    const targetPx = nextCollapsed ? collapsedPx : fig1Caption.scrollHeight;
+
+    requestAnimationFrame(() => {
+      if (token !== captionAnimToken) return;
+      fig1Caption.style.maxHeight = `${targetPx}px`;
+    });
+
+    const finish = () => {
+      if (token !== captionAnimToken) return;
+      if (activeTransitionListener) {
+        fig1Caption.removeEventListener("transitionend", activeTransitionListener);
+        activeTransitionListener = null;
+      }
+      clearTimeout(captionEndTimer);
+      fig1Caption.style.maxHeight = "";
+      delete fig1Caption.dataset.animating;
+    };
+
+    activeTransitionListener = (e) => {
+      if (e.target !== fig1Caption || e.propertyName !== "max-height") return;
+      finish();
+    };
+    fig1Caption.addEventListener("transitionend", activeTransitionListener);
+    captionEndTimer = setTimeout(finish, 880);
   });
 
   observeReveals(document);
 
-  if (window.location.hash === "#publications" || window.location.hash === "#citations") {
-    document.getElementById("bibliography")?.scrollIntoView({ behavior: "auto" });
+  if (window.location.hash === "#extras" || window.location.hash === "#codes") {
+    switchMainView("extras", { scrollHash: window.location.hash === "#codes" ? "#codes" : "", updateHash: false, instant: true });
+  } else if (window.location.hash === "#publications" || window.location.hash === "#citations" || window.location.hash === "#bibliography") {
+    document.getElementById("publications")?.scrollIntoView({ behavior: "auto" });
   }
 
   // Always keep citation counts, author lists, and full abstracts fresh from INSPIRE-HEP API

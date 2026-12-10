@@ -2,20 +2,6 @@
   "intro": "Public repositories, analysis pipelines, and reproducibility packages accompanying published manuscripts, thesis work, and research internships.",
   "items": [
     {
-      "id": "solar-wind-gp",
-      "kind": "Repository",
-      "year": 2026,
-      "title": "solar-wind-GP",
-      "paper": "The Indian Pulsar Timing Array Data Release 2: II. Customised Single-Pulsar Noise Analysis and Noise Budget (arXiv:2512.20455)",
-      "tags": ["Python", "InPTA", "Solar Wind GP", "Noise Modeling"],
-      "links": [
-        {
-          "label": "GitHub Repository",
-          "url": "https://github.com/ShubhitSardana/solar-wind-GP"
-        }
-      ]
-    },
-    {
       "id": "pta-cosmology",
       "kind": "Repository",
       "year": 2026,
@@ -40,6 +26,20 @@
         {
           "label": "GitHub Repository",
           "url": "https://github.com/ShubhitSardana/interplanetary-scintillation-3d"
+        }
+      ]
+    },
+    {
+      "id": "solar-wind-gp",
+      "kind": "Repository",
+      "year": 2026,
+      "title": "solar-wind-GP",
+      "paper": "The Indian Pulsar Timing Array Data Release 2: II. Customised Single-Pulsar Noise Analysis and Noise Budget (arXiv:2512.20455)",
+      "tags": ["Python", "InPTA", "Solar Wind GP", "Noise Modeling"],
+      "links": [
+        {
+          "label": "GitHub Repository",
+          "url": "https://github.com/ShubhitSardana/solar-wind-GP"
         }
       ]
     },

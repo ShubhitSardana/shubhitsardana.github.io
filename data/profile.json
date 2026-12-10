@@ -1,26 +1,85 @@
 {
   "name": "Shubhit Sardana",
+  "shortAuthor": "S. Sardana",
   "paperTitle": "Listening to Gravity’s Deepest Octave",
   "classification": "ORCID: 0009-0007-2913-7704 · [astro-ph.CO, astro-ph.HE, astro-ph.IM, gr-qc]",
   "editionDate": "December 2026",
+  "pageBrandLabel": "Shubhit Sardana · Gravitational-Wave Astrophysics",
+  "footerRunningLabel": "Portfolio · December 2026",
   "email": "sardanashubhit@gmail.com",
   "orcid": "0009-0007-2913-7704",
   "inspireId": "2825517",
   "cvPath": "assets/pdf/Shubhit_Sardana_CV_08-12-2026.pdf",
-  "keywords": "Continuous Gravitational Waves · Nanohertz Gravitational Waves · Pulsar Timing Arrays · Standard Siren Cosmology",
+  "keywords": "Continuous Gravitational Waves · Nanohertz Gravitational Waves · Pulsar Timing Arrays · Cosmology",
   "affiliations": [
     "1 Incoming PhD Position: OzGrav, Centre for Astrophysics and Supercomputing, Swinburne University of Technology, Melbourne, VIC, Australia (PhD Researcher, joining late 2026)"
   ],
-  "abstract": "This manuscript compiles the academic portfolio of Shubhit Sardana, an incoming PhD Researcher in gravitational-wave astrophysics joining the ARC Centre of Excellence for Gravitational Wave Discovery (OzGrav) at Swinburne University of Technology in late 2026. It synthesizes my research across nanohertz gravitational waves, pulsar timing array (PTA) noise modeling, resolvable continuous-wave signals from supermassive black hole binaries, and targeted standard-siren cosmology. Alongside these scientific investigations, the manuscript documents my computational and statistical methodology, academic training at IISER Bhopal, international research appointments at AEI Hannover and LMU Munich, collaborative work within the EPTA and InPTA consortia, consortium talks, and a synchronized publication archive.",
-  "introduction": [
-    "I am Shubhit Sardana, an incoming PhD Researcher at the ARC Centre of Excellence for Gravitational Wave Discovery (OzGrav), Center of Astrophysics and Supercomputing, Swinburne University of Technology in Melbourne, joining in late 2026. I completed my BS–MS Dual Degree in Physics at the Indian Institute of Science Education and Research (IISER) Bhopal in May 2026 under the supervision of Dr Mayuresh Surnis. My research centers on nanohertz gravitational-wave astrophysics, placing my work at the lowest-frequency detected octave of the multi-band landscape shown in Fig. 1, where galactic-scale pulsar timing arrays (PTAs) probe supermassive black hole binaries, precision timing noise, and observational cosmology.",
-    "My path into gravitational-wave astronomy grew out of hands-on radio astrophysics and data analysis during my undergraduate years. At IISER Bhopal, I began by building pulsar search, folding, and timing-analysis pipelines for Giant Metrewave Radio Telescope (GMRT). I then broadened my experience during a remote research internship at Ludwig Maximilian University (LMU) of Munich, analyzing archival Expanded Very Large Array (EVLA) interferometric datasets to search for radio emission from the star-planet interaction of exoplanets. That early grounding in radio, timing workflows, and powered by my interest in observational cosmology naturally drew me towards solving the statistical and noise-modeling challenges of high-precision PTAs.",
-    "Over the past two years, my research has focused on sharpening the sensitivity and cosmological reach of PTAs across international collaborations. Across two research internships at the Max Planck Institute for Gravitational Physics (AEI) in Hannover, I characterized ensemble red-noise properties in the European Pulsar Timing Array (EPTA) to understand the role of hierarchical noise priors in the populatiom study of supermassive black hole binaries and later developed a research framework for targeted standard-siren cosmology with PTAs to constrain cosmological parameters ($H_0$, $\\Omega_{\\mathrm{M}}$). In parallel, within the Indian Pulsar Timing Array (InPTA) Noise Analysis Group, I incorporated solar-wind Gaussian processes into single-pulsar noise modeling for Data Release 2, and dedicated my Master's thesis at IISER Bhopal (in collaboration with researchers at NCRA–TIFR) to using Interplanetary Scintillation (IPS) observations to constrain the chromatic noise in PTAs.",
-    "As I transition into my PhD at OzGrav and Swinburne University of Technology, I aim to build on these foundations across continuous gravitational-wave searches, population modelling, and multi-messenger cosmology. The remainder of this manuscript is organized as follows: Section II (Methodology) outlines the gravitational-wave landscape, my core research areas, and computational and statistical skills; Section III (Results) compiles my academic record, research internships, and consortium talks; Section IV (Acknowledgements) collects acknowledgements and correspondence details; and Section V (References) presents my publication archive and citation record synchronized with INSPIRE-HEP."
-  ],
-  "acknowledgements": {
-    "intro": "Research in pulsar timing arrays and gravitational-wave cosmology thrives on collaboration. I am grateful to my advisors, internship hosts, co-authors, and consortium colleagues across the European Pulsar Timing Array (EPTA), Indian Pulsar Timing Array (InPTA), and OzGrav.",
-    "collaborators": [
+
+  "sections": {
+    "about": "About",
+    "research": "Research",
+    "researchInterests": "Research Interests",
+    "skills": "Technical Skills",
+    "experience": "Experience",
+    "education": "Education",
+    "researchExperience": "Research Experience",
+    "talks": "Talks & Seminars",
+    "contact": "Contact",
+    "collaborators": "Collaborators",
+    "publications": "Publications"
+  },
+
+  "sectionPrefixes": {
+    "research": "I.",
+    "researchInterests": "A.",
+    "skills": "B.",
+    "experience": "II.",
+    "education": "A.",
+    "researchExperience": "B.",
+    "talks": "C.",
+    "contact": "III.",
+    "collaborators": "IV.",
+    "publications": "V."
+  },
+
+  "sectionKickers": {
+    "research": "Research Interests",
+    "experience": "Academics, Research & Talks",
+    "contact": "Email & Social Profiles",
+    "collaborators": "Advisors, Mentors & Co-Authors",
+    "publications": "Synced to INSPIRE-HEP"
+  },
+
+  "about": "Hi, I’m Shubhit, an incoming PhD researcher at the ARC Centre of Excellence for Gravitational Wave Discovery (OzGrav) at Swinburne University of Technology. I recently completed my BS–MS Dual Degree in Physics at IISER Bhopal. My work centres on nanohertz gravitational-wave astrophysics with pulsar timing arrays (PTAs), specifically searching for continuous gravitational waves from supermassive black hole binaries and using them as targeted standard sirens to probe cosmology. Outside of hunting for ripples in spacetime, I enjoy tinkering with LLMs, scientific computing and open-source tools. I use Arch BTW.",
+  
+  "researchLead": "Just as light spans from radio waves to gamma rays, gravitational waves span fourteen orders of magnitude in frequency (shown in Fig. 1)—requiring completely different detectors, from pulsar timing arrays to space and laser interferometers, to listen to everything from supermassive black hole mergers to spinning neutron stars.",
+  
+  "figure1": {
+    "badge": "Fig. 1 · Characteristic Strain",
+    "rangeLabel": "10⁻¹⁰ – 10⁴ Hz · Multi-Band Spectrum",
+    "title": "The Gravitational-Wave Landscape",
+    "readoutPrompt": "Hover plot for calibrated (f, h_c, Ω_GW) readout",
+    "axisBounds": "log₁₀(f / Hz) ∈ [−10, 4] · log₁₀ h_c ∈ [−25, −11]",
+    "caption": "Calibrated gravitational-wave characteristic strain spectrum $h_c(f)$ spanning fourteen decades in frequency (following Moore, Cole & Berry 2015). Detector envelopes show $h_n(f) = \\sqrt{f\\,S_n(f)}$ from published sensitivity models: current PTAs (EPTA/InPTA-like) and SKA-era PTAs (dashed) with quadratic spindown turn-up, $f^{3/2}$ white-noise slope, and narrow $1~\\mathrm{yr}^{-1}$ / $2~\\mathrm{yr}^{-1}$ timing-model spikes (Hazboun et al. 2019); LISA 4-yr sensitivity including Galactic white-dwarf confusion noise (Robson, Cornish & Liu 2019); and ground-based interferometers from published ASD curves—aLIGO design (LIGO-T1800044, solid), Einstein Telescope ET-D (dashed), and 40 km Cosmic Explorer (dotted). Overlaid are the nanohertz SMBHB stochastic background $h_c(f) = 2.5\\times 10^{-15}(f/\\mathrm{yr}^{-1})^{-2/3}$ (EPTA+InPTA DR2new fiducial), a scale-invariant cosmological background $\\Omega_{\\mathrm{GW}} = 10^{-9}$ ($h_c \\propto f^{-1}$, $H_0 = 67.4~\\mathrm{km}\\,\\mathrm{s}^{-1}\\,\\mathrm{Mpc}^{-1}$), a GW150914-like BBH inspiral track ($h_c \\propto f^{-1/6}$), and illustrative resolvable continuous-wave (CW) sources."
+  },
+  
+  "researchInterestsIntro": "My research spans four overlapping areas within nanohertz gravitational-wave astrophysics and cosmology. More recently, I have focused on constraining cosmological parameters such as the Hubble constant through observations of continuous gravitational waves (Fig. 2).",
+  
+  "researchInterestsNote": "Select any card below for the governing equations, context, and related papers. (Note: The animated figures are conceptual illustrations rather than full numerical simulations.)",
+  
+  "publicationsIntro": "This is my publication archive and citation record synchronized with INSPIRE-HEP. You can scroll to look and click any paper entry below to read its full abstract, author list, and citation details.",
+  
+  "extras": {
+    "navLabel": "Extras",
+    "badge": "Extras",
+    "title": "Curriculum Vitae & Codes",
+    "keywords": "Curriculum Vitae (PDF) · Research Software & Paper Repositories",
+    "footerLabel": "Extras · Shubhit Sardana"
+  },
+  
+  "collaborators": {
+    "intro": "None of this work happens in isolation. I've been fortunate to learn from and work alongside generous advisors, and collaborators across the EPTA, InPTA, and various institutes such as AEI Hannover, LMU Munich and  IISER Bhopal.",
+    "items": [
       {
         "name": "Dr. Boris Goncharov",
         "url": "https://bgoncharov.com/",
@@ -61,14 +120,14 @@
     { "label": "GitHub", "url": "https://github.com/shubhitsardana" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/shubhitsardana/" }
   ],
-  "methods": [
+  "skills": [
     {
       "title": "Programming & Scientific",
       "items": ["Python (Proficient), C / C++", "NumPy, SciPy, Pandas, Matplotlib", "Mathematica & LaTeX"]
     },
     {
       "title": "Statistical Inference",
-      "items": ["Bayesian & Hierarchical Inference", "Gaussian processes", "MCMC & HMC"]
+      "items": ["Bayesian & Hierarchical Inference", "Gaussian Processes", "MCMC & HMC"]
     },
     {
       "title": "Computing & Systems",

@@ -17,157 +17,285 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 </head>
-<body data-page="paper">
+<body data-page="portfolio">
   <header id="site-header"></header>
 
-  <main>
-    <header id="top" data-role="title-block" data-reveal>
-      <p data-role="preprint-id">
-        <span data-field="classification">ORCID: 0009-0007-2913-7704 · [astro-ph.CO, astro-ph.HE, astro-ph.IM, gr-qc]</span>
-        <time data-field="edition-date">December 2026</time>
-      </p>
-      <h1 data-field="paper-title">Listening to Gravity’s Deepest Octave</h1>
-      <p data-role="author-line"><span data-field="name">Shubhit Sardana</span><sup>1</sup></p>
-      <ul data-role="affiliations" aria-label="Affiliations"></ul>
-    </header>
-    
-    <section id="abstract" data-role="abstract" aria-labelledby="abstract-heading" data-reveal>
-      <h2 id="abstract-heading">Abstract</h2>
-      <p data-field="abstract">Loading abstract...</p>
-      <p data-role="keywords" data-field="keywords"></p>
-    </section>
-
-    <section id="introduction" aria-labelledby="intro-heading">
-      <header data-role="section-head" data-reveal>
-        <p>Section I</p>
-        <h2 id="intro-heading">I. Introduction</h2>
-      </header>
-
-      <div data-role="prose-box" data-field="introduction" data-reveal></div>
-    </section>
-
-    <section id="methods" data-role="methods" aria-labelledby="methods-heading">
-      <header data-role="section-head" data-reveal>
-        <p>Section II</p>
-        <h2 id="methods-heading">II. Methodology</h2>
-      </header>
-
-      <p data-role="section-lead" data-reveal>Gravitational-wave detection across the electromagnetic and timing spectrum requires distinct observational and statistical frameworks depending on the target frequency band. Figure 1 maps this multi-band landscape across fourteen decades in frequency, situating the nanohertz regime probed by pulsar timing arrays (PTAs) alongside space- and ground-based interferometers.</p>
-
-      <figure id="fig-1" data-role="hero-figure" data-reveal>
-        <header data-role="figure-head">
-          <span>Fig. 1 · Characteristic Strain</span>
-          <span>10⁻¹⁰ – 10⁴ Hz · Multi-Band Spectrum</span>
-        </header>
-        <h3>The Gravitational-Wave Landscape</h3>
-        <canvas data-sim="spectrum" aria-label="Calibrated gravitational-wave characteristic strain spectrum across fourteen decades in frequency"></canvas>
-        <p data-role="plot-readout" data-field="spectrum-readout">
-          <span>Hover plot for calibrated (<i>f</i>, <i>h<sub>c</sub></i>, &Omega;<sub>GW</sub>) readout</span>
-          <span>log<sub>10</sub>(<i>f</i> / Hz) &isin; [&minus;10, 4] &middot; log<sub>10</sub> <i>h<sub>c</sub></i> &isin; [&minus;25, &minus;13]</span>
+  <div data-role="view-stage" data-active-view="portfolio">
+    <main data-view="portfolio" data-role="portfolio-pages" data-state="active">
+    <!-- ==================== PAGE 1 ==================== -->
+    <div data-role="paper-page" data-page-number="1" aria-label="Page 1">
+      <header id="top" data-role="title-block" data-reveal>
+        <p data-role="preprint-id">
+          <span data-field="classification">ORCID: 0009-0007-2913-7704 · [astro-ph.CO, astro-ph.HE, astro-ph.IM, gr-qc]</span>
+          <time data-field="edition-date">December 2026</time>
         </p>
-        <figcaption id="fig1-caption" data-collapsed="true">
-          <strong>FIG. 1.</strong> Calibrated gravitational-wave characteristic strain spectrum <i>h<sub>c</sub></i>(<i>f</i>) spanning fourteen decades in frequency (following Moore, Cole &amp; Berry 2015). Detector envelopes show <i>h<sub>n</sub></i>(<i>f</i>)&nbsp;=&nbsp;&radic;(<i>f&thinsp;S<sub>n</sub></i>(<i>f</i>)) from published sensitivity models: current PTAs (EPTA/InPTA-like) and SKA-era PTAs (dashed) with quadratic spindown turn-up, <i>f</i><sup>3/2</sup> white-noise slope, and narrow 1&nbsp;yr<sup>&minus;1</sup> / 2&nbsp;yr<sup>&minus;1</sup> timing-model spikes (Hazboun et&nbsp;al. 2019); LISA 4-yr sensitivity including Galactic white-dwarf confusion noise (Robson, Cornish &amp; Liu 2019); and ground-based interferometers from published ASD curves&mdash;aLIGO design (LIGO-T1800044, solid), Einstein Telescope ET-D (dashed), and 40&nbsp;km Cosmic Explorer (dotted). Overlaid are the nanohertz SMBHB stochastic background <i>h<sub>c</sub></i>(<i>f</i>)&nbsp;=&nbsp;2.5&times;10<sup>&minus;15</sup>(<i>f</i>/yr<sup>&minus;1</sup>)<sup>&minus;2/3</sup> (EPTA+InPTA DR2new fiducial), a scale-invariant cosmological background &Omega;<sub>GW</sub>&nbsp;=&nbsp;10<sup>&minus;9</sup> (<i>h<sub>c</sub></i>&nbsp;&prop;&nbsp;<i>f</i><sup>&minus;1</sup>, <i>H</i><sub>0</sub>&nbsp;=&nbsp;67.4&nbsp;km&nbsp;s<sup>&minus;1</sup>&nbsp;Mpc<sup>&minus;1</sup>), a GW150914-like BBH inspiral track (<i>h<sub>c</sub></i>&nbsp;&prop;&nbsp;<i>f</i><sup>&minus;1/6</sup>), and illustrative resolvable continuous-wave (CW) sources.<button type="button" data-action="toggle-caption" aria-controls="fig1-caption" aria-expanded="false">Read more</button>
-        </figcaption>
-      </figure>
+        <h1 data-field="paper-title">Listening to Gravity’s Deepest Octave</h1>
+        <p data-role="author-line"><span data-field="name">Shubhit Sardana</span><sup>1</sup></p>
+        <ul data-role="affiliations" aria-label="Affiliations"></ul>
+      </header>
 
-      <div id="research">
-        <h3 data-role="subhead" data-reveal>A. Research Interests</h3>
-        <p data-role="section-lead" data-reveal>My work centers on four interconnected fronts within nanohertz gravitational-wave astrophysics and cosmology, spanning individual continuous-wave emitters, stochastic backgrounds, precision PTA noise modeling, and standard-siren tests of cosmic expansion.</p>
-        <p data-role="subhead-note" data-reveal>Note: The animated figures below are conceptual visual representations for illustrative purposes only and are not physically exact numerical simulations. Select any card to view governing equations, notes, and related publications.</p>
+      <section id="about" data-role="about-box" aria-labelledby="about-heading" data-reveal>
+        <h2 id="about-heading">About</h2>
+        <p data-field="about">Loading...</p>
+        <p data-role="keywords" data-field="keywords"></p>
+      </section>
+
+      <section id="research" aria-labelledby="research-heading">
+        <header data-role="section-head" data-reveal>
+          <p data-field="kicker-research">GW Landscape &amp; Research Interests</p>
+          <h2 id="research-heading">I. Research</h2>
+        </header>
+
+        <p data-role="prose-box" data-field="research-lead" data-reveal></p>
+
+        <figure id="fig-1" data-role="hero-figure" data-reveal>
+          <header data-role="figure-head">
+            <span data-field="fig1-badge">Fig. 1</span>
+            <span data-field="fig1-range"></span>
+          </header>
+          <h3 data-field="fig1-title">The Gravitational-Wave Landscape</h3>
+          <canvas data-sim="spectrum" aria-label="Calibrated gravitational-wave characteristic strain spectrum across fourteen decades in frequency"></canvas>
+          <p data-role="plot-readout" data-field="spectrum-readout">
+            <span>Hover plot for calibrated (<i>f</i>, <i>h<sub>c</sub></i>, &Omega;<sub>GW</sub>) readout</span>
+            <span data-field="fig1-bounds"></span>
+          </p>
+          <figcaption id="fig1-caption" data-collapsed="true"></figcaption>
+        </figure>
+      </section>
+
+      <footer data-role="page-footer">
+        <span data-field="page-brand"></span>
+        <span data-role="page-num">— 1 —</span>
+        <span>Page 1 of 5</span>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <div data-role="paper-page" data-page-number="2" aria-label="Page 2">
+      <header data-role="page-running-head" aria-hidden="true">
+        <span data-field="running-title"></span>
+        <span data-field="running-sub-research">Research Interests</span>
+      </header>
+
+      <section id="research-interests" aria-labelledby="research-interests-heading">
+        <h3 id="research-interests-heading" data-role="subhead" data-reveal>A. Research Interests</h3>
+        <div data-role="prose-box" data-reveal>
+          <p data-field="research-interests-intro"></p>
+        </div>
+        <p data-role="subhead-note" data-field="research-interests-note" data-reveal></p>
         <div data-grid="research" aria-live="polite"></div>
+      </section>
+
+      <footer data-role="page-footer">
+        <span data-field="footer-running"></span>
+        <span data-role="page-num">— 2 —</span>
+        <span>Page 2 of 5</span>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <div data-role="paper-page" data-page-number="3" aria-label="Page 3">
+      <header data-role="page-running-head" aria-hidden="true">
+        <span data-field="running-title"></span>
+        <span data-field="running-sec-3">Technical Skills &amp; Experience</span>
+      </header>
+
+      <section id="skills" data-role="skills-section" aria-labelledby="skills-heading">
+        <h3 id="skills-heading" data-role="subhead" data-reveal>B. Technical Skills</h3>
+        <div data-grid="skills"></div>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-heading">
+        <header data-role="section-head" data-reveal>
+          <p data-field="kicker-experience">Academic Record, Research &amp; Talks</p>
+          <h2 id="experience-heading">II. Experience</h2>
+        </header>
+
+        <h3 id="education-heading" data-role="subhead" data-reveal>A. Education</h3>
+        <ol data-role="timeline" data-list="education"></ol>
+
+        <h3 id="research-exp-heading" data-role="subhead" data-reveal>B. Research Experience</h3>
+        <ol data-role="timeline" data-list="experience"></ol>
+      </section>
+
+      <footer data-role="page-footer">
+        <span data-field="footer-running"></span>
+        <span data-role="page-num">— 3 —</span>
+        <span>Page 3 of 5</span>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 4 ==================== -->
+    <div data-role="paper-page" data-page-number="4" aria-label="Page 4">
+      <header data-role="page-running-head" aria-hidden="true">
+        <span data-field="running-title"></span>
+        <span data-field="running-sec-4">Talks, Contact &amp; Collaborators</span>
+      </header>
+
+      <section id="talks-section" aria-labelledby="talks-heading">
+        <h3 id="talks-heading" data-role="subhead" data-reveal>C. Talks &amp; Seminars</h3>
+        <ol data-role="talks" data-list="talks"></ol>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading">
+        <header data-role="section-head" data-reveal>
+          <p data-field="kicker-contact">Email &amp; Academic Profiles</p>
+          <h2 id="contact-heading">III. Contact</h2>
+        </header>
+
+        <article data-panel data-role="contact-panel" data-reveal>
+          <div data-role="contact-primary">
+            <p data-field="contact-note"></p>
+            <p data-role="equation" data-field="email-display"></p>
+            <dl data-role="contact-meta"></dl>
+          </div>
+
+          <div data-role="contact-profiles">
+            <p data-role="profiles-heading">Academic Profiles &amp; Identifiers</p>
+            <ul data-role="socials-grid" aria-label="Academic profiles"></ul>
+            <div data-role="actions">
+              <button type="button" data-variant="ink" data-action="copy-email">Copy Email Address</button>
+              <a href="#" data-variant="vellum" data-field="cv-link" target="_blank" rel="noopener noreferrer">Curriculum Vitae (CV)</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="collaborators" aria-labelledby="collaborators-heading">
+        <header data-role="section-head" data-reveal>
+          <p data-field="kicker-collaborators">Advisors, Mentors &amp; Co-Authors</p>
+          <h2 id="collaborators-heading">IV. Collaborators</h2>
+        </header>
+
+        <div data-role="prose-box" data-reveal>
+          <p data-field="collaborators-intro"></p>
+        </div>
+        <ul data-role="collab-grid"></ul>
+      </section>
+
+      <footer data-role="page-footer">
+        <span data-field="footer-running"></span>
+        <span data-role="page-num">— 4 —</span>
+        <span>Page 4 of 5</span>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 5 ==================== -->
+    <div data-role="paper-page" data-page-number="5" aria-label="Page 5">
+      <header data-role="page-running-head" aria-hidden="true">
+        <span data-field="running-title"></span>
+        <span data-field="running-sec-5">Publications</span>
+      </header>
+
+      <section id="publications" aria-labelledby="publications-heading">
+        <header data-role="section-head" data-reveal>
+          <p data-field="kicker-publications"></p>
+          <h2 id="publications-heading">V. Publications</h2>
+          <p data-role="prose-box" data-field="publications-intro"></p>
+        </header>
+
+        <table data-style="booktabs" aria-label="Citation record summary" data-reveal>
+          <thead>
+            <tr>
+              <th>Publications</th>
+              <th>Citations</th>
+              <th>h-index</th>
+              <th>Author Record</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-numeric="true" data-metric="papers">—</td>
+              <td data-numeric="true" data-metric="citations">—</td>
+              <td data-numeric="true" data-metric="h-index">—</td>
+              <td><a href="https://inspirehep.net/authors/2825517" data-field="inspire-link" target="_blank" rel="noopener noreferrer">INSPIRE-HEP</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <form data-role="pub-controls" data-reveal aria-label="Filter publications">
+          <input type="search" name="query" placeholder="Search title, co-author, journal, arXiv ID..." aria-label="Search publications">
+          <select name="year" aria-label="Filter by year"><option value="all">All Years</option></select>
+          <select name="sort" aria-label="Sort publications">
+            <option value="date-desc">Newest First</option>
+            <option value="citations-desc">Most Cited</option>
+            <option value="date-asc">Oldest First</option>
+          </select>
+        </form>
+
+        <ol data-role="pub-list" aria-live="polite"></ol>
+      </section>
+
+      <footer data-role="page-footer">
+        <span data-field="footer-running"></span>
+        <span data-role="page-num">— 5 —</span>
+        <span>Page 5 of 5</span>
+      </footer>
+    </div>
+    </main>
+
+    <!-- ==================== EXTRAS VIEW (PRELOADED SINGLE-PAGE VIEW) ==================== -->
+    <section id="extras" data-view="extras" data-role="extras-pages" data-state="inactive" aria-label="Extras" hidden>
+      <!-- ==================== EXTRAS PAGE 1 ==================== -->
+      <div data-role="paper-page" data-page-number="E1" aria-label="Extras Page 1">
+        <header data-role="title-block">
+          <p data-role="preprint-id">
+            <span data-field="extras-badge">Extras</span>
+            <button type="button" data-action="back-to-portfolio">← Return to Portfolio</button>
+          </p>
+          <h1 data-field="extras-title">Curriculum Vitae &amp; Codes</h1>
+          <p data-role="keywords" data-field="extras-keywords"></p>
+        </header>
+
+        <section aria-labelledby="cv-embed-heading">
+          <header data-role="section-head">
+            <p>CV</p>
+            <h2 id="cv-embed-heading">Curriculum Vitae</h2>
+          </header>
+
+          <article data-panel>
+            <div data-role="actions">
+              <a href="#" data-variant="ink" data-field="cv-link" target="_blank" rel="noopener noreferrer">Open PDF in New Tab</a>
+              <a href="#" data-variant="vellum" data-field="cv-download" download>Download PDF</a>
+            </div>
+            <iframe data-role="cv-frame" src="" title="Curriculum Vitae"></iframe>
+          </article>
+        </section>
+
+        <footer data-role="page-footer">
+          <span data-field="extras-footer"></span>
+          <span data-role="page-num">— 1 —</span>
+          <span>Page 1 of 2</span>
+        </footer>
       </div>
 
-      <h3 data-role="subhead" data-reveal>B. Technical Skills</h3>
-      <div data-grid="methods" data-reveal></div>
+      <!-- ==================== EXTRAS PAGE 2 ==================== -->
+      <div data-role="paper-page" data-page-number="E2" aria-label="Extras Page 2">
+        <header data-role="page-running-head" aria-hidden="true">
+          <span data-field="extras-running"></span>
+          <span>Research Codes</span>
+        </header>
+
+        <section id="codes" aria-labelledby="codes-heading">
+          <header data-role="section-head">
+            <p>Software &amp; Pipelines</p>
+            <h2 id="codes-heading">Codes/Scripts pertaining to my Research Works</h2>
+            <p data-field="codes-intro"></p>
+          </header>
+
+          <div data-grid="codes" aria-live="polite"></div>
+        </section>
+
+        <footer data-role="page-footer">
+          <span data-field="extras-footer"></span>
+          <span data-role="page-num">— 2 —</span>
+          <span>Page 2 of 2</span>
+        </footer>
+      </div>
     </section>
+  </div>
 
-    <section id="experience" aria-labelledby="experience-heading">
-      <header data-role="section-head" data-reveal>
-        <p>Section III</p>
-        <h2 id="experience-heading">III. Results</h2>
-      </header>
-      
-      <h3 data-role="subhead" data-reveal>A. Education</h3>
-      <ol data-role="timeline" data-list="education"></ol>
-      
-      <h3 data-role="subhead" data-reveal>B. Research Internships &amp; Projects</h3>
-      <ol data-role="timeline" data-list="experience"></ol>
-      
-      <h3 id="talks" data-role="subhead" data-reveal>C. Seminars &amp; Consortium Talks</h3>
-      <ol data-role="talks" data-list="talks"></ol>
-    </section>
-
-    <section id="acknowledgements" aria-labelledby="ack-heading">
-      <header data-role="section-head" data-reveal>
-        <p>Section IV</p>
-        <h2 id="ack-heading">IV. Acknowledgements</h2>
-      </header>
-
-      <h3 data-role="subhead" data-reveal>A. Collaborators &amp; Advisors</h3>
-      <p data-field="ack-intro" data-reveal></p>
-      <ul data-role="collab-grid" data-reveal></ul>
-
-      <h3 data-role="subhead" data-reveal>B. Correspondence &amp; Identifiers</h3>
-      <article data-panel data-role="correspondence-panel" data-reveal>
-        <div data-role="contact-primary">
-          <p data-field="contact-note"></p>
-          <p data-role="equation" data-field="email-display">sardanashubhit@gmail.com</p>
-          <dl data-role="contact-meta"></dl>
-        </div>
-        
-        <div data-role="contact-profiles">
-          <p data-role="profiles-heading">Academic Profiles &amp; Identifiers</p>
-          <ul data-role="socials-grid" aria-label="Academic profiles"></ul>
-          <div data-role="actions">
-            <!-- <a href="mailto:sardanashubhit@gmail.com" data-variant="ink" data-field="email-link">Send Email</a> -->
-            <button type="button" data-variant="ink" data-action="copy-email">Copy Email Address</button>
-            <a href="assets/pdf/Shubhit_Sardana_CV_08-12-2026.pdf" type="button" data-variant="vellum" data-field="cv-link" target="_blank" rel="noopener noreferrer">Curriculum Vitae (CV)</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="bibliography" aria-labelledby="bibliography-heading">
-      <header data-role="section-head" data-reveal>
-        <p>Section V</p>
-        <h2 id="bibliography-heading">V. References</h2>
-        <p>Publication archive and citation record synchronized with INSPIRE-HEP. Click any paper entry below to read its full abstract, author list, and citation details.</p>
-      </header>
-
-      <table data-style="booktabs" aria-label="Citation record summary" data-reveal>
-        <thead>
-          <tr>
-            <th>Publications</th>
-            <th>Citations</th>
-            <th>h-index</th>
-            <th>Author Record</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-numeric="true" data-metric="papers">—</td>
-            <td data-numeric="true" data-metric="citations">—</td>
-            <td data-numeric="true" data-metric="h-index">—</td>
-            <td><a href="https://inspirehep.net/authors/2825517" target="_blank" rel="noopener noreferrer">INSPIRE-HEP · 2825517</a></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <form data-role="pub-controls" data-reveal aria-label="Filter references">
-        <input type="search" name="query" placeholder="Search title, co-author, journal, arXiv ID..." aria-label="Search references">
-        <select name="year" aria-label="Filter by year"><option value="all">All Years</option></select>
-        <select name="sort" aria-label="Sort references">
-          <option value="date-desc">Newest First</option>
-          <option value="citations-desc">Most Cited</option>
-          <option value="date-asc">Oldest First</option>
-        </select>
-      </form>
-
-      <ol data-role="pub-list" aria-live="polite"></ol>
-    </section>
-  </main>
-
-  <!-- Jump-Free Research Figure Modal -->
+  <!-- Research Topic Modal -->
   <aside id="research-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-open="false">
     <article>
       <header>
@@ -202,7 +330,7 @@
     </article>
   </aside>
 
-  <!-- Jump-Free Bibliography Paper Abstract Modal -->
+  <!-- Publication Abstract Modal -->
   <aside id="paper-modal" role="dialog" aria-modal="true" aria-labelledby="paper-modal-title" data-open="false">
     <article>
       <header>

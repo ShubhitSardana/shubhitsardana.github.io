@@ -2,7 +2,7 @@
    Supplementary Material — CV Path Sync & Code / Software Archive
    ========================================================================== */
 
-import { linkifyReferences, observeReveals } from "./chrome.js";
+import { linkifyReferences, observeReveals, syncChromeFromProfile } from "./chrome.js";
 
 async function loadJSON(path, fallback) {
   try {
@@ -14,9 +14,10 @@ async function loadJSON(path, fallback) {
   }
 }
 
-function renderCodes(data) {
-  const introEl = document.querySelector('[data-field="codes-intro"]');
-  const grid = document.querySelector('div[data-grid="codes"]');
+function renderCodes(root, data, { immediateReveal = false } = {}) {
+  const scope = root || document;
+  const introEl = scope.querySelector('[data-field="codes-intro"]');
+  const grid = scope.querySelector('div[data-grid="codes"]');
   if (!grid) return;
 
   if (introEl && data?.intro) introEl.textContent = data.intro;
@@ -36,8 +37,12 @@ function renderCodes(data) {
   grid.replaceChildren(...items.map((item, idx) => {
     const card = document.createElement("article");
     card.dataset.codeCard = item.id || String(idx);
-    card.dataset.reveal = "";
-    card.style.setProperty("--stagger", String(Math.min(idx, 5)));
+    if (immediateReveal) {
+      card.dataset.reveal = "visible";
+    } else {
+      card.dataset.reveal = "";
+      card.style.setProperty("--stagger", String(Math.min(idx, 5)));
+    }
 
     const hdr = document.createElement("header");
     const kind = document.createElement("span");
@@ -98,26 +103,53 @@ function renderCodes(data) {
     return card;
   }));
 
-  observeReveals(grid);
+  if (!immediateReveal) observeReveals(grid, { animateInView: true });
 }
 
-async function init() {
+export function renderExtrasContent(root, profile, codes, { immediateReveal = false, prefetchCv = false } = {}) {
+  const scope = root || document;
+  if (profile) {
+    const setAll = (sel, val) => {
+      if (!val) return;
+      scope.querySelectorAll(sel).forEach((el) => { el.textContent = val; });
+    };
+    setAll('[data-field="extras-badge"]', profile.extras?.badge || profile.extras?.navLabel);
+    setAll('[data-field="extras-title"]', profile.extras?.title);
+    setAll('[data-field="extras-keywords"]', profile.extras?.keywords);
+    setAll('[data-field="extras-running"]', `${profile.shortAuthor || profile.name} · ${profile.extras?.navLabel || "Extras"}`);
+    setAll('[data-field="extras-footer"]', profile.extras?.footerLabel || `Extras · ${profile.name}`);
+
+    if (profile.cvPath) {
+      scope.querySelectorAll('[data-field="cv-link"], [data-field="cv-download"]').forEach((el) => {
+        el.href = profile.cvPath;
+      });
+      const frame = scope.querySelector('iframe[data-role="cv-frame"]');
+      if (frame) {
+        const targetSrc = `${profile.cvPath}#view=FitH`;
+        if (frame.getAttribute("src") !== targetSrc) frame.src = targetSrc;
+        if (profile.name) frame.title = `Curriculum Vitae of ${profile.name}`;
+      }
+      if (prefetchCv) {
+        fetch(profile.cvPath, { cache: "force-cache" }).catch(() => {});
+      }
+    }
+  }
+
+  renderCodes(scope, codes, { immediateReveal });
+}
+
+async function initStandalone() {
   const [profile, codes] = await Promise.all([
     loadJSON("data/profile.json", null),
     loadJSON("data/codes.json", { items: [] }),
   ]);
 
-  if (profile?.cvPath) {
-    document.querySelectorAll('[data-field="cv-link"], [data-field="cv-download"]').forEach((el) => {
-      el.href = profile.cvPath;
-    });
-    const frame = document.querySelector('iframe[data-role="cv-frame"]');
-    if (frame) frame.src = `${profile.cvPath}#view=FitH`;
-  }
-
-  renderCodes(codes);
+  if (profile) syncChromeFromProfile(profile);
+  renderExtrasContent(document, profile, codes, { immediateReveal: false, prefetchCv: false });
   linkifyReferences(document.querySelector("main"), profile);
   observeReveals(document);
 }
 
-init();
+if (document.body.dataset.page === "extras") {
+  initStandalone();
+}

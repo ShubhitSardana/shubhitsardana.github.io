@@ -53,14 +53,15 @@ function rgbaOf(rgb, alpha) {
 const SPEC_X_MIN = -10;
 const SPEC_X_MAX = 4;
 const SPEC_Y_MIN = -25;
-const SPEC_Y_MAX = -13;
+const SPEC_Y_MAX = -12;
 const LOG10_YR_INV = Math.log10(1 / (365.25 * 86400)); // -7.499
 
 function setupCanvas(canvas) {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rect = canvas.getBoundingClientRect();
-  const w = Math.max(rect.width, 280);
-  const h = Math.max(rect.height, 150);
+  const w = Math.max(canvas.clientWidth || rect.width, 280);
+  const h = Math.max(canvas.clientHeight || rect.height, 150);
+  const zoomScale = rect.width && canvas.clientWidth ? rect.width / canvas.clientWidth : 1;
+  const dpr = Math.min((window.devicePixelRatio || 1) * Math.max(1, zoomScale), 3);
   if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
@@ -244,7 +245,7 @@ function drawSpectrum(ctx, w, h, t, opts = {}) {
     const lbl = `10^${lf}`;
     ctx.fillText(lbl, gx - ctx.measureText(lbl).width / 2, padT + ph + 14);
   }
-  for (let lh = -25; lh <= -13; lh += compact ? 4 : 2) {
+  for (let lh = -25; lh <= -11; lh += compact ? 4 : 2) {
     const gy = toY(lh);
     ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + pw, gy); ctx.stroke();
     ctx.fillText(`10^${lh}`, compact ? 4 : 6, gy + 3);
@@ -274,9 +275,9 @@ function drawSpectrum(ctx, w, h, t, opts = {}) {
   ctx.fillText("Ω_GW = 10⁻⁹ (∝ f⁻¹)", toX(-5.8), toY(-16.5));
 
   // Detector sensitivity envelopes h_n(f) = sqrt(f * S_n(f))
-  plotCurve(-9.35, -6.15, (lf) => ptaModel(lf, false), pal.oxblood, 2.0, [], 0.06, 520);
-  plotCurve(-9.45, -5.85, (lf) => ptaModel(lf, true), pal.oxblood, 1.25, [3, 3], 0, 520);
-  plotCurve(-4.55, -0.05, lisaModel, pal.inkMuted, 1.8, [], 0.05, 320);
+  plotCurve(-9.5, -5.2, (lf) => ptaModel(lf, false), pal.oxblood, 2.0, [], 0.06, 560);
+  plotCurve(-9.6, -4.6, (lf) => ptaModel(lf, true), pal.oxblood, 1.25, [3, 3], 0, 560);
+  plotCurve(-5.0, 0.1, lisaModel, pal.inkMuted, 1.8, [], 0.05, 360);
   plotCurve(0.955, 3.70, aLigoModel, pal.slate, 1.9, [], 0.06, 220);
   plotCurve(0.301, 3.70, etDModel, pal.slate, 1.3, [4, 3], 0, 220);
   plotCurve(0.699, 3.70, ceModel, pal.slate, 1.2, [1.5, 2.5], 0, 220);
@@ -560,167 +561,546 @@ function drawContinuousWaves(ctx, w, h, t, opts = {}) {
   drawAxesFrame(ctx, gx, gy, gw, gh, "time t", "h(t): Earth & Pulsar terms");
 }
 
-/* FIG. 3: Nanohertz Gravitational Waves (Inclined SMBHB Spacetime Metric Perturbation) */
+/* FIG. 3: Stochastic Nanohertz GW Background (SMBHB-Driven Spacetime Sea + PTA Sensitivity Curve) */
 function drawNhzWaves(ctx, w, h, t, opts = {}) {
   const pal = getPalette();
   ctx.clearRect(0, 0, w, h);
+
   const compact = w < 440;
   const speed = opts.speed ?? 1;
-  const amp = Math.min(Math.max(opts.intensity ?? 1, 0.25), 1.5);
+  const amp = Math.min(Math.max(opts.intensity ?? 1, 0.25), 1.45);
 
-  const cx = w * 0.5;
-  const cy = h * 0.48;
-  const padX = 14, padTop = 14, padBot = 26;
-
-  // Inclined viewing geometry (i ≈ 50 deg) shared by spacetime mesh, spirals, and orbits
-  const cosI = 0.64;
-  const sinI = Math.sqrt(1 - cosI * cosI);
-
-  // Quadrupole orbital & wave parameters: omega_GW = 2 * omega_orb, lambda_GW > 2 * a
-  const omegaOrb = 1.1 * speed;
-  const phase = omegaOrb * t;
-  const minDim = Math.min(w, h);
-  const orbitScale = minDim * 0.125;
-  const sep = orbitScale * 1.75; // total binary separation a
-  const q = 0.65;                // mass ratio m2 / m1
-  const r1 = (q / (1 + q)) * sep;     // heavier BH: smaller orbit radius (m1*r1 = m2*r2)
-  const r2 = (1 / (1 + q)) * sep;     // lighter BH: larger orbit radius
-  const lambdaGW = Math.max(54, minDim * 0.34);
-  const kGW = (2 * Math.PI) / lambdaGW;
-
-  // Quadrupole metric perturbation h(R, phi, t) in orbital plane with smooth core taper & ~1/R decay
-  const nearZoneR = sep * 0.9;
-  const peakAmp = 10.5 * amp;
-  const evalHeight = (X, Y) => {
-    const R = Math.hypot(X, Y);
-    if (R < 1e-3) return 0;
-    const phi = Math.atan2(Y, X);
-    const coreTaper = (R * R) / (R * R + nearZoneR * nearZoneR);
-    const farDecay = 1 / (1 + R / (lambdaGW * 1.45));
-    // Retarded outgoing m = 2 quadrupole phase: 2*phi - 2*omega_orb*t + k_GW*R
-    const wave = Math.cos(2 * phi - 2 * phase + kGW * R);
-    return peakAmp * coreTaper * farDecay * wave;
+  const hash01 = (n) => {
+    const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return s - Math.floor(s);
   };
 
-  // Project orbital-plane (X, Y, Z) to canvas (x, y)
-  const project = (X, Y, Z) => ({
-    x: cx + X,
-    y: cy + Y * cosI - Z * sinI,
+  // --- Shared Layout & 2.5D Inclined Spacetime Geometry ---
+  const splitX = w * 0.485;
+  const cosI = 0.56;
+  const sinI = Math.sqrt(1 - cosI * cosI);
+  const yaw = 0.34;
+  const cosY = Math.cos(yaw);
+  const sinY = Math.sin(yaw);
+  const rotSpan = cosY + sinY;
+
+  const leftCx = splitX * 0.495;
+  const leftCy = (h - 18) * 0.50 + 4;
+  const halfS = Math.max(
+    24,
+    Math.min(
+      (splitX * 0.445) / rotSpan,
+      ((h - 38) * 0.46 - 8) / (rotSpan * cosI)
+    )
+  );
+
+  // --- Physical Constants for PTA Band (axis: 10^-10 to 10^-7 Hz; SGWB truncated below 10^-9 Hz) ---
+  const logFMin = -10;             // 10^-10 Hz (axis lower bound)
+  const logFMax = -7;              // 10^-7 Hz  (axis upper bound)
+  const fSgwbMin = 1e-10;           // Truncate SGWB plotting below 10^-9 Hz
+  const f1Yr = 1 / 31557600;       // f_ref = 1 yr^-1 ≈ 3.1688e-8 Hz (Julian year)
+  const f2Yr = 2 * f1Yr;           // 2 yr^-1 parallax harmonic
+  const f3Yr = 3 * f1Yr;           // 3 yr^-1 harmonic
+  const A_SGWB = 2.0e-15;          // Standard PTA SGWB amplitude A ≈ 2e-15
+
+  // Exact standard SMBHB SGWB characteristic strain: h_c(f) = A * (f / f_ref)^(-2/3)
+  const evalSgwbStrain = (f) => A_SGWB * Math.pow(f / f1Yr, -2 / 3);
+  const evalSgwbLogH = (f) => Math.log10(evalSgwbStrain(f));
+
+  // Realistic PTA characteristic strain sensitivity curve h_c^PTA(f):
+  // - Steep f^-3 low-frequency wall below ~1/T_obs from quadratic pulsar spin-down fitting
+  // - Optimal sensitivity bucket across ~2-6 nHz
+  // - White-noise f^(3/2) slope toward higher frequencies
+  // - Upward loss-of-sensitivity spikes at 1 yr^-1 (sky position) & 2 yr^-1 (parallax) + 3 yr^-1 harmonic
+  
+  // Same calibrated Moore, Taylor & Gair (2015) / Hazboun et al. (2019) PTA model as FIG. 1
+  const evalPtaLogH = (f) => {
+    const Np = 25;
+    const sigma = 7.5e-7;
+    const dt = 14 * 86400;
+    const Tobs = 15 * 31557600;
+    const sWhite = ((12 * Math.PI * Math.PI) / Np) * (2 * sigma * sigma * dt) * f * f;
+    const quadWall = 1 + Math.pow((1.6 / Tobs) / f, 6);
+    const df = 1 / Tobs;
+    const spike1Yr = 42 / (1 + Math.pow((f - f1Yr) / (0.85 * df), 2));
+    const spike2Yr = 4.5 / (1 + Math.pow((f - f2Yr) / (0.85 * df), 2));
+    return 0.5 * Math.log10(f * sWhite * quadWall * (1 + spike1Yr + spike2Yr));
+  };
+
+  // --- 6 Sprinkled SMBHBs Driving the Local Spacetime Patch (all >= 10^-9 Hz, linked to spectrum) ---
+  const cWave = halfS * 0.42 * speed;
+  const binarySpecs = [
+    { u: -0.44, v: -0.34, f: 1.5e-9, dropDex: 0.24, phi0: 0.4, q: 0.72 },
+    { u:  0.34, v: -0.42, f: 3.1e-9, dropDex: 0.16, phi0: 2.1, q: 0.65 },
+    { u: -0.06, v:  0.04, f: 5.4e-9, dropDex: 0.21, phi0: 4.0, q: 0.80 },
+    { u:  0.50, v:  0.24, f: 9.8e-9, dropDex: 0.28, phi0: 1.2, q: 0.58 },
+    { u: -0.48, v:  0.42, f: 1.9e-8, dropDex: 0.36, phi0: 3.3, q: 0.62 },
+    { u:  0.10, v:  0.52, f: 4.3e-8, dropDex: 0.45, phi0: 5.1, q: 0.55 },
+  ];
+
+  const binaries = binarySpecs.map((b) => {
+    const fRel = b.f / 3.5e-9;
+    const omegaOrb = (1.05 * Math.pow(fRel, 0.34)) * speed;
+    const omegaGW = 2 * omegaOrb;
+    const kGW = omegaGW / Math.max(1e-3, cWave);
+    const weight = Math.pow(fRel, -0.38);
+    const logH = evalSgwbLogH(b.f) - b.dropDex;
+    const inBand = evalSgwbLogH(b.f) > evalPtaLogH(b.f);
+    return {
+      u: b.u * halfS,
+      v: b.v * halfS,
+      f: b.f,
+      logH,
+      inBand,
+      q: b.q,
+      sep: Math.max(3.6, Math.min(5.8, halfS * (0.095 - 0.012 * Math.log10(fRel + 0.5)))),
+      omegaOrb,
+      omegaGW,
+      kGW,
+      phi0: b.phi0,
+      weight,
+      dimple: (2.3 + 0.9 * Math.min(1.4, weight)) * Math.min(amp, 1.2),
+    };
   });
 
-  // Clip spacetime mesh & wavefronts cleanly inside frame
+  // Subtle distant isotropic plane waves from unresolved cosmological SMBHBs outside the patch
+  const numFarModes = 6;
+  const farModes = new Array(numFarModes);
+  const kFarMin = (2 * Math.PI) / (halfS * 2.2);
+  const kFarMax = (2 * Math.PI) / (halfS * 0.72);
+  for (let m = 0; m < numFarModes; m += 1) {
+    const frac = (m + 0.4) / numFarModes;
+    const k = kFarMin * Math.pow(kFarMax / kFarMin, frac);
+    const dir = m * 2.3999632 + 0.7;
+    farModes[m] = {
+      kx: Math.cos(dir) * k,
+      ky: Math.sin(dir) * k,
+      omega: cWave * k,
+      phi0: hash01(m * 11 + 5) * Math.PI * 2,
+      weight: 0.34 * Math.pow(k / kFarMin, -2 / 3),
+    };
+  }
+
+  const waveAmp = Math.min(2.6, halfS * 0.039) * amp;
+  const decayLen = halfS * 1.15;
+  const dimpleR2 = Math.pow(Math.max(7.5, halfS * 0.16), 2);
+
+  // Total spacetime metric perturbation Z(u, v, t)
+  const evalZ = (u, v, excludeIdx = -1) => {
+    let zWave = 0;
+    let zWell = 0;
+
+    for (let j = 0; j < binaries.length; j += 1) {
+      const b = binaries[j];
+      const du = u - b.u;
+      const dv = v - b.v;
+      const r2 = du * du + dv * dv;
+
+      zWell -= b.dimple / (1 + r2 / dimpleR2);
+
+      if (j === excludeIdx) continue;
+      if (r2 > 1e-4) {
+        const r = Math.sqrt(r2);
+        const th = Math.atan2(dv, du);
+        const coreR = b.sep * 1.15;
+        const nearRamp = r2 / (r2 + coreR * coreR);
+        const farDecay = 1 / (1 + r / decayLen);
+        const phase = 2 * th - b.omegaGW * t + b.kGW * r + b.phi0;
+        zWave += b.weight * nearRamp * farDecay * Math.cos(phase);
+      }
+    }
+
+    for (let m = 0; m < numFarModes; m += 1) {
+      const md = farModes[m];
+      zWave += md.weight * Math.cos(md.kx * u + md.ky * v - md.omega * t + md.phi0);
+    }
+
+    return zWave * waveAmp + zWell;
+  };
+
+  const project = (u, v, Z) => {
+    const xr = u * cosY - v * sinY;
+    const yr = u * sinY + v * cosY;
+    return {
+      x: leftCx + xr,
+      y: leftCy + yr * cosI - Z * sinI,
+      depth: yr,
+    };
+  };
+
+  // --- 1. Left Panel: 2.5D Stochastic Spacetime Fabric + Sprinkled SMBHBs ---
   ctx.save();
   ctx.beginPath();
-  ctx.rect(padX, padTop, w - 2 * padX, h - padTop - padBot);
+  ctx.rect(4, 4, splitX - 6, h - 18);
   ctx.clip();
 
-  // 2D spacetime coordinate grid (both X- and Y-lines) warped by h(R, phi, t)
-  const halfX = (w - 2 * padX) * 0.52;
-  const halfY = ((h - padTop - padBot) * 0.54) / cosI;
-  const cols = compact ? 18 : 26;
-  const rows = compact ? 10 : 14;
-  const sub = 3; // sub-segments for smooth curved ripples
+  // Flat Minkowski (Z = 0) reference perimeter & corner anchors
+  const cornersUV = [
+    [-halfS, -halfS],
+    [halfS, -halfS],
+    [halfS, halfS],
+    [-halfS, halfS],
+  ];
+  const baseCorners = cornersUV.map(([u, v]) => project(u, v, 0));
+  const waveCorners = cornersUV.map(([u, v]) => project(u, v, evalZ(u, v)));
 
-  ctx.strokeStyle = rgbaOf(pal.slateRgb, 0.26);
+  ctx.strokeStyle = pal.grid;
+  ctx.globalAlpha = 0.52;
   ctx.lineWidth = 0.85;
-
-  // Lines of constant Y (sweeping X)
-  for (let r = 0; r <= rows; r += 1) {
-    const Y = -halfY + (2 * halfY * r) / rows;
-    ctx.beginPath();
-    for (let i = 0; i <= cols * sub; i += 1) {
-      const X = -halfX + (2 * halfX * i) / (cols * sub);
-      const p = project(X, Y, evalHeight(X, Y));
-      if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
-    }
-    ctx.stroke();
-  }
-
-  // Lines of constant X (sweeping Y)
-  for (let c = 0; c <= cols; c += 1) {
-    const X = -halfX + (2 * halfX * c) / cols;
-    ctx.beginPath();
-    for (let j = 0; j <= rows * sub; j += 1) {
-      const Y = -halfY + (2 * halfY * j) / (rows * sub);
-      const p = project(X, Y, evalHeight(X, Y));
-      if (j === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
-    }
-    ctx.stroke();
-  }
-
-  // Two retarded outgoing quadrupole wave crests riding directly on the mesh peaks
-  const maxSpiralR = Math.hypot(halfX, halfY);
-  const rStart = r2 + 6;
-  const segs = 28;
-  const stepsPerSeg = 4;
-  const totalSteps = segs * stepsPerSeg;
-
-  for (let arm = 0; arm < 2; arm += 1) {
-    for (let seg = 0; seg < segs; seg += 1) {
-      const uMid = (seg + 0.5) / segs;
-      const rMid = rStart + uMid * (maxSpiralR - rStart);
-      const fade = (1 / (1 + rMid / (lambdaGW * 1.45))) * (1 - Math.pow(uMid, 3));
-      const alpha = Math.max(0, Math.min(0.72, 0.85 * fade));
-
-      ctx.beginPath();
-      for (let k = 0; k <= stepsPerSeg; k += 1) {
-        const u = (seg * stepsPerSeg + k) / totalSteps;
-        const R = rStart + u * (maxSpiralR - rStart);
-        // Exact crest locus: 2*phi - 2*phase + kGW*R = 2*pi*arm
-        const phi = phase - 0.5 * kGW * R + arm * Math.PI;
-        const X = Math.cos(phi) * R;
-        const Y = Math.sin(phi) * R;
-        const p = project(X, Y, evalHeight(X, Y));
-        if (k === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
-      }
-      ctx.strokeStyle = rgbaOf(pal.oxbloodRgb, alpha);
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-  }
-
-  // Concentric projected barycentric orbits (r1 for heavier BH, r2 for lighter BH)
-  ctx.strokeStyle = pal.orbitLine;
-  ctx.lineWidth = 1;
-  ctx.setLineDash([3, 3]);
-  ctx.beginPath(); ctx.ellipse(cx, cy, r1, r1 * cosI, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(cx, cy, r2, r2 * cosI, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([2.5, 3]);
+  ctx.beginPath();
+  baseCorners.forEach((p, idx) => {
+    if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+  });
+  ctx.closePath();
+  ctx.stroke();
   ctx.setLineDash([]);
 
-  // Shared barycenter cross
-  ctx.strokeStyle = pal.inkMuted;
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = rgbaOf(pal.slateRgb, 0.34);
+  ctx.lineWidth = 0.8;
   ctx.beginPath();
-  ctx.moveTo(cx - 3, cy); ctx.lineTo(cx + 3, cy);
-  ctx.moveTo(cx, cy - 3); ctx.lineTo(cx, cy + 3);
+  for (let c = 0; c < 4; c += 1) {
+    ctx.moveTo(baseCorners[c].x, baseCorners[c].y);
+    ctx.lineTo(waveCorners[c].x, waveCorners[c].y);
+  }
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // Warped spacetime mesh vertices
+  const cols = compact ? 12 : 15;
+  const rows = compact ? 12 : 15;
+  const sub = 2;
+  const nx = cols * sub;
+  const ny = rows * sub;
+  const verts = new Array((ny + 1) * (nx + 1));
+  const zScale = Math.max(1e-3, waveAmp * 2.55);
+
+  for (let iy = 0; iy <= ny; iy += 1) {
+    const v = -halfS + (2 * halfS * iy) / ny;
+    for (let ix = 0; ix <= nx; ix += 1) {
+      const u = -halfS + (2 * halfS * ix) / nx;
+      const Z = evalZ(u, v);
+      const p = project(u, v, Z);
+      verts[iy * (nx + 1) + ix] = { x: p.x, y: p.y, zNorm: Z / zScale };
+    }
+  }
+
+  // Height-shaded wireframe passes (slate gravitational wells/troughs -> oxblood crests)
+  const bands = [
+    { min: -99,   max: -0.58, color: rgbaOf(pal.slateRgb, 0.58),   lw: 0.92 },
+    { min: -0.58, max: -0.15, color: rgbaOf(pal.slateRgb, 0.33),   lw: 0.82 },
+    { min: -0.15, max:  0.18, color: rgbaOf(pal.slateRgb, 0.22),   lw: 0.76 },
+    { min:  0.18, max:  0.56, color: rgbaOf(pal.oxbloodRgb, 0.48), lw: 0.96 },
+    { min:  0.56, max:  99,   color: rgbaOf(pal.oxbloodRgb, 0.86), lw: 1.24 },
+  ];
+
+  for (let b = 0; b < bands.length; b += 1) {
+    const bd = bands[b];
+    ctx.beginPath();
+    for (let iy = 0; iy <= ny; iy += sub) {
+      for (let ix = 0; ix < nx; ix += 1) {
+        const p = verts[iy * (nx + 1) + ix];
+        const qPt = verts[iy * (nx + 1) + ix + 1];
+        const z = 0.5 * (p.zNorm + qPt.zNorm);
+        if (z >= bd.min && z < bd.max) {
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(qPt.x, qPt.y);
+        }
+      }
+    }
+    for (let ix = 0; ix <= nx; ix += sub) {
+      for (let iy = 0; iy < ny; iy += 1) {
+        const p = verts[iy * (nx + 1) + ix];
+        const qPt = verts[(iy + 1) * (nx + 1) + ix];
+        const z = 0.5 * (p.zNorm + qPt.zNorm);
+        if (z >= bd.min && z < bd.max) {
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(qPt.x, qPt.y);
+        }
+      }
+    }
+    ctx.strokeStyle = bd.color;
+    ctx.lineWidth = bd.lw;
+    ctx.stroke();
+  }
+
+  // Crisp active sheet perimeter
+  ctx.strokeStyle = rgbaOf(pal.slateRgb, 0.46);
+  ctx.lineWidth = 1.0;
+  ctx.beginPath();
+  for (let ix = 0; ix <= nx; ix += 1) {
+    const p = verts[ix];
+    if (ix === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+  }
+  for (let iy = 1; iy <= ny; iy += 1) ctx.lineTo(verts[iy * (nx + 1) + nx].x, verts[iy * (nx + 1) + nx].y);
+  for (let ix = nx - 1; ix >= 0; ix -= 1) ctx.lineTo(verts[ny * (nx + 1) + ix].x, verts[ny * (nx + 1) + ix].y);
+  for (let iy = ny - 1; iy >= 0; iy -= 1) ctx.lineTo(verts[iy * (nx + 1)].x, verts[iy * (nx + 1)].y);
   ctx.stroke();
 
-  // Unequal-mass SMBHs sorted back-to-front by orbital Y (m1 heavier & closer; m2 lighter & farther)
-  const bhs = [
-    { X: Math.cos(phase) * r1, Y: Math.sin(phase) * r1, r: 7.4 },
-    { X: -Math.cos(phase) * r2, Y: -Math.sin(phase) * r2, r: 5.2 },
-  ].sort((a, b) => a.Y - b.Y);
+  // Sprinkled SMBHBs seated inside their spacetime dimples (sorted back-to-front)
+  const sortedBinaries = binaries
+    .map((b, idx) => {
+      const zCenter = evalZ(b.u, b.v, idx);
+      const center = project(b.u, b.v, zCenter);
+      return { b, zCenter, center };
+    })
+    .sort((a, b) => a.center.depth - b.center.depth);
 
-  bhs.forEach((bh) => {
-    const p = project(bh.X, bh.Y, 0);
+  sortedBinaries.forEach(({ b, zCenter, center }) => {
+    const orbAngle = b.omegaOrb * t - 0.5 * b.phi0;
+    const r1 = (b.q / (1 + b.q)) * b.sep;
+    const r2 = (1 / (1 + b.q)) * b.sep;
+
+    ctx.strokeStyle = b.inBand ? rgbaOf(pal.oxbloodRgb, 0.36) : rgbaOf(pal.slateRgb, 0.34);
+    ctx.lineWidth = 0.75;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, bh.r + 3.2, 0, Math.PI * 2);
-    ctx.strokeStyle = pal.oxbloodSoft;
-    ctx.lineWidth = 1.8;
+    ctx.ellipse(center.x, center.y, r2 + 1.2, (r2 + 1.2) * cosI, 0, 0, Math.PI * 2);
     ctx.stroke();
 
+    const glowR = b.sep * 2.1;
+    const halo = ctx.createRadialGradient(center.x, center.y, 0.5, center.x, center.y, glowR);
+    halo.addColorStop(0, b.inBand ? rgbaOf(pal.oxbloodRgb, 0.28) : rgbaOf(pal.slateRgb, 0.20));
+    halo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, bh.r, 0, Math.PI * 2);
-    ctx.fillStyle = pal.ink;
+    ctx.arc(center.x, center.y, glowR, 0, Math.PI * 2);
     ctx.fill();
+
+    const bh1 = project(b.u + Math.cos(orbAngle) * r1, b.v + Math.sin(orbAngle) * r1, zCenter);
+    const bh2 = project(b.u - Math.cos(orbAngle) * r2, b.v - Math.sin(orbAngle) * r2, zCenter);
+    const pair = [
+      { p: bh1, rad: 2.15, stroke: pal.ink },
+      { p: bh2, rad: 1.55, stroke: b.inBand ? pal.oxblood : pal.slate },
+    ].sort((a, c) => a.p.depth - c.p.depth);
+
+    pair.forEach((bh) => {
+      ctx.fillStyle = "#0b0c0f";
+      ctx.beginPath();
+      ctx.arc(bh.p.x, bh.p.y, bh.rad, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = bh.stroke;
+      ctx.lineWidth = 1.05;
+      ctx.beginPath();
+      ctx.arc(bh.p.x, bh.p.y, bh.rad, 0, Math.PI * 2);
+      ctx.stroke();
+    });
   });
 
   ctx.restore();
 
-  // Footer annotation
+  // Left footer annotation
   ctx.fillStyle = pal.inkMuted;
-  ctx.font = compact ? '9px "JetBrains Mono", monospace' : '10px "JetBrains Mono", monospace';
-  ctx.fillText("SMBHB · f_GW = 2 f_orb ~ 1–100 nHz", 14, h - 9);
+  ctx.font = compact ? '7.6px "JetBrains Mono", monospace' : '8.3px "JetBrains Mono", monospace';
+  ctx.fillText(
+    compact ? "Σ SMBHBs · stochastic sheet" : "Σ SMBHBs · stochastic spacetime sea",
+    10,
+    h - 9
+  );
+
+  // --- 2. Right Panel: PTA Sensitivity Curve & Exact SGWB (truncated below 10^-9 Hz) ---
+  const gx = splitX + (compact ? 10 : 14);
+  const gy = 22;
+  const gw = w - gx - 14;
+  const gh = h - 44;
+
+  const logHMin = -16.2;
+  const logHMax = -12.0;
+
+  const xOfF = (f) => gx + ((Math.log10(f) - logFMin) / (logFMax - logFMin)) * gw;
+  const yOfLogH = (lh) => gy + gh - ((lh - logHMin) / (logHMax - logHMin)) * gh;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(gx, gy, gw, gh);
+  ctx.clip();
+
+  // Subtle log-log gridlines
+  ctx.strokeStyle = pal.grid;
+  ctx.lineWidth = 0.8;
+  ctx.globalAlpha = 0.5;
+  [-9, -8].forEach((lf) => {
+    const x = xOfF(Math.pow(10, lf));
+    ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + gh); ctx.stroke();
+  });
+  [-15, -14, -13].forEach((lh) => {
+    const y = yOfLogH(lh);
+    ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+
+  // High-resolution frequency grid across 10^-10 to 10^-7 Hz
+  const N = 240;
+  const fArr = new Array(N + 1);
+  const xArr = new Array(N + 1);
+  const yPta = new Array(N + 1);
+  const ySgwb = new Array(N + 1);
+
+  for (let i = 0; i <= N; i += 1) {
+    const u = i / N;
+    const f = Math.pow(10, logFMin + u * (logFMax - logFMin));
+    fArr[i] = f;
+    xArr[i] = gx + u * gw;
+    yPta[i] = yOfLogH(evalPtaLogH(f));
+    ySgwb[i] = yOfLogH(evalSgwbLogH(f));
+  }
+
+  // Shaded PTA detection wedge (strictly restricted to f >= 10^-9 Hz where SGWB is plotted)
+  ctx.beginPath();
+  let inWedge = false;
+  let wedgeStart = -1;
+  let wedgeEnd = -1;
+  for (let i = 0; i <= N; i += 1) {
+    if (fArr[i] >= fSgwbMin && ySgwb[i] < yPta[i]) {
+      if (!inWedge) {
+        inWedge = true;
+        wedgeStart = i;
+        ctx.moveTo(xArr[i], ySgwb[i]);
+      } else {
+        ctx.lineTo(xArr[i], ySgwb[i]);
+      }
+      wedgeEnd = i;
+    }
+  }
+  if (wedgeStart >= 0 && wedgeEnd > wedgeStart) {
+    for (let i = wedgeEnd; i >= wedgeStart; i -= 1) {
+      ctx.lineTo(xArr[i], yPta[i]);
+    }
+    ctx.closePath();
+    ctx.fillStyle = rgbaOf(pal.oxbloodRgb, 0.14);
+    ctx.fill();
+  }
+
+  // Unresolved SMBHB population cloud (also truncated to f >= 10^-9 Hz)
+  const logFSgwbMin = Math.log10(fSgwbMin);
+  const popCount = compact ? 48 : 72;
+  for (let i = 0; i < popCount; i += 1) {
+    const r1 = hash01(i * 13 + 2);
+    const r2 = hash01(i * 29 + 9);
+    const r3 = hash01(i * 41 + 5);
+    const logF = logFSgwbMin + 0.02 + Math.pow(r1, 1.75) * (logFMax - logFSgwbMin - 0.05);
+    const f = Math.pow(10, logF);
+    const drop = 0.25 + Math.pow(r2, 0.78) * 1.4;
+    const lh = evalSgwbLogH(f) - drop;
+    if (lh < logHMin + 0.08) continue;
+
+    const shimmer = 0.7 + 0.3 * Math.sin(t * (0.8 + r3 * 1.4) * speed + r3 * 6.28);
+    ctx.fillStyle = rgbaOf(pal.slateRgb, (0.20 + 0.22 * (1 - drop / 1.75)) * shimmer);
+    ctx.beginPath();
+    ctx.arc(xOfF(f), yOfLogH(lh), 1.0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Highlighted individual SMBHBs linked to the 6 binaries orbiting on the left
+  binaries.forEach((b) => {
+    const bx = xOfF(b.f);
+    const breath = 0.03 * Math.sin(b.omegaGW * t * 0.5 + b.phi0) * Math.min(amp, 1.2);
+    const by = yOfLogH(b.logH + breath);
+    const colRgb = b.inBand ? pal.oxbloodRgb : pal.slateRgb;
+
+    ctx.fillStyle = rgbaOf(colRgb, 0.24);
+    ctx.beginPath();
+    ctx.arc(bx, by, 3.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = b.inBand ? pal.oxblood : pal.slate;
+    ctx.beginPath();
+    ctx.arc(bx, by, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Exact SGWB curve: h_c(f) = A * (f / 1 yr^-1)^(-2/3), truncated strictly at f >= 10^-9 Hz
+  const xCut = xOfF(fSgwbMin);
+  const yCut = yOfLogH(evalSgwbLogH(fSgwbMin));
+  const xEnd = xOfF(Math.pow(10, logFMax));
+  const yEnd = yOfLogH(evalSgwbLogH(Math.pow(10, logFMax)));
+
+  ctx.beginPath();
+  ctx.moveTo(xCut, yCut);
+  ctx.lineTo(xEnd, yEnd);
+  ctx.strokeStyle = pal.oxblood;
+  ctx.lineWidth = 1.85;
+  ctx.stroke();
+
+  // Clean endpoint marker at the 10^-9 Hz truncation boundary
+  ctx.fillStyle = pal.oxblood;
+  ctx.beginPath();
+  ctx.arc(xCut, yCut, 2.0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // PTA Sensitivity Curve h_c^PTA(f) across 10^-10 to 10^-7 Hz
+  ctx.beginPath();
+  for (let i = 0; i <= N; i += 1) {
+    if (i === 0) ctx.moveTo(xArr[i], yPta[i]);
+    else ctx.lineTo(xArr[i], yPta[i]);
+  }
+  ctx.strokeStyle = pal.slate;
+  ctx.lineWidth = 1.65;
+  ctx.stroke();
+
+  // Annotate yearly orbital sensitivity-loss spikes (1 yr^-1 & 2 yr^-1)
+  const x1Yr = xOfF(f1Yr);
+  const y1Yr = yOfLogH(evalPtaLogH(f1Yr));
+  const x2Yr = xOfF(f2Yr);
+  const y2Yr = yOfLogH(evalPtaLogH(f2Yr));
+
+  ctx.fillStyle = pal.inkMuted;
+  ctx.font = compact ? '7.1px "JetBrains Mono", monospace' : '7.7px "JetBrains Mono", monospace';
+  ctx.textAlign = "right";
+  ctx.fillText("1 yr⁻¹", x1Yr - 4, Math.max(gy + 10, y1Yr + 5));
+  if (!compact && gw >= 195) {
+    ctx.textAlign = "center";
+    ctx.fillText("2 yr⁻¹", Math.min(x2Yr, gx + gw - 15), Math.max(gy + 10, y2Yr - 4));
+  }
+
+  // Interior axis tick annotations
+  ctx.textAlign = "left";
+  ctx.fillText("10⁻¹³", gx + 3, yOfLogH(-13) - 3);
+  ctx.fillText("10⁻¹⁴", gx + 3, yOfLogH(-14) - 3);
+  ctx.fillText("10⁻¹⁵", gx + 3, yOfLogH(-15) - 3);
+
+  const botY = gy + gh - 4;
+  ctx.textAlign = "left";
+  ctx.fillText("10⁻¹⁰", gx + 3, botY);
+  ctx.textAlign = "center";
+  ctx.fillText("10⁻⁹", xOfF(1e-9), botY);
+  ctx.textAlign = "center";
+  ctx.fillText("10⁻⁸", xOfF(1e-8), botY);
+  ctx.textAlign = "right";
+  ctx.fillText("10⁻⁷", gx + gw - 3, botY);
+  ctx.textAlign = "left";
+
+  // Compact 2-row legend anchored in the open pocket above the PTA bucket
+  ctx.font = compact ? '7.2px "JetBrains Mono", monospace' : '7.9px "JetBrains Mono", monospace';
+  const lblSgwb = compact ? "SGWB f⁻²/³" : "SGWB h_c ∝ f⁻²/³";
+  const lblPta = compact ? "PTA sens." : "PTA sensitivity";
+  const swatchW = 10;
+  const maxW = Math.max(ctx.measureText(lblSgwb).width, ctx.measureText(lblPta).width);
+  const legW = swatchW + 4 + maxW;
+  const openLeft = gx + gw * 0.20;
+  const openRight = x1Yr - 30;
+  const legX = Math.max(openLeft, openLeft + (openRight - openLeft - legW) * 0.5);
+  const legY = gy + 11;
+
+  ctx.strokeStyle = pal.oxblood;
+  ctx.lineWidth = 1.75;
+  ctx.beginPath();
+  ctx.moveTo(legX, legY);
+  ctx.lineTo(legX + swatchW, legY);
+  ctx.stroke();
+  ctx.fillStyle = pal.oxblood;
+  ctx.fillText(lblSgwb, legX + swatchW + 4, legY + 3);
+
+  ctx.strokeStyle = pal.slate;
+  ctx.lineWidth = 1.55;
+  ctx.beginPath();
+  ctx.moveTo(legX, legY + 11);
+  ctx.lineTo(legX + swatchW, legY + 11);
+  ctx.stroke();
+  ctx.fillStyle = pal.slate;
+  ctx.fillText(lblPta, legX + swatchW + 4, legY + 14);
+
+  ctx.restore();
+  drawAxesFrame(ctx, gx, gy, gw, gh, "frequency f [Hz]", "characteristic strain h_c(f)");
 }
 
 /* FIG. 4: Pulsar Timing Arrays + Exact Hellings–Downs Curve (self-contained drop-in) */
@@ -1448,33 +1828,77 @@ export function mountSimulation(canvas, simName, dynamicOptions = {}) {
 
   const onMove = (e) => {
     const r = canvas.getBoundingClientRect();
-    pointer.active = true; pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+    const sx = r.width ? (canvas.clientWidth || r.width) / r.width : 1;
+    const sy = r.height ? (canvas.clientHeight || r.height) / r.height : 1;
+    pointer.active = true;
+    pointer.x = (e.clientX - r.left) * sx;
+    pointer.y = (e.clientY - r.top) * sy;
     if (reduced) requestAnimationFrame(frame);
   };
   const onLeave = () => { pointer.active = false; dynamicOptions.onResetReadout?.(); if (reduced) requestAnimationFrame(frame); };
 
-  const onThemeChange = () => {
-    if (visible && !disposed) requestAnimationFrame(frame);
+  let lastTs = 0;
+  let pausedForTheme = false;
+  let themePauseTimer = null;
+
+  const onRedraw = (event) => {
+    if (!visible || disposed) return;
+    if (event?.type === "theme:change") {
+      const rect = canvas.getBoundingClientRect();
+      const inView = rect.bottom >= -40 && rect.top <= window.innerHeight + 40;
+      if (inView) {
+        cancelAnimationFrame(rafId);
+        const wasPaused = pausedForTheme;
+        pausedForTheme = false;
+        frame(lastTs || performance.now());
+        pausedForTheme = wasPaused;
+        return;
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+
+  const onThemeTransitionStart = () => {
+    pausedForTheme = true;
+    cancelAnimationFrame(rafId);
+    clearTimeout(themePauseTimer);
+    themePauseTimer = setTimeout(() => {
+      if (pausedForTheme) onThemeTransitionEnd();
+    }, 1050);
+  };
+
+  const onThemeTransitionEnd = () => {
+    clearTimeout(themePauseTimer);
+    if (!pausedForTheme) return;
+    pausedForTheme = false;
+    if (visible && !disposed && !reduced) {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(frame);
+    }
   };
 
   if (simName === "spectrum") {
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
   }
-  window.addEventListener("theme:change", onThemeChange);
+  window.addEventListener("theme:change", onRedraw);
+  window.addEventListener("theme:transition-start", onThemeTransitionStart);
+  window.addEventListener("theme:transition-end", onThemeTransitionEnd);
+  window.addEventListener("page:zoom", onRedraw);
 
   function frame(ts) {
+    lastTs = ts;
     if (disposed || !visible) return;
     const { ctx, w, h } = setupCanvas(canvas);
     renderFn(ctx, w, h, ts * 0.001, { ...dynamicOptions, pointer });
-    if (!reduced) rafId = requestAnimationFrame(frame);
+    if (!reduced && !pausedForTheme) rafId = requestAnimationFrame(frame);
   }
 
   const obs = new IntersectionObserver(
     (entries) => {
       visible = entries[0]?.isIntersecting ?? true;
       cancelAnimationFrame(rafId);
-      if (visible && !disposed) rafId = requestAnimationFrame(frame);
+      if (visible && !disposed && !pausedForTheme) rafId = requestAnimationFrame(frame);
     },
     { threshold: 0, rootMargin: "80px 0px" }
   );
@@ -1482,8 +1906,11 @@ export function mountSimulation(canvas, simName, dynamicOptions = {}) {
   rafId = requestAnimationFrame(frame);
 
   return () => {
-    disposed = true; cancelAnimationFrame(rafId); obs.disconnect();
-    window.removeEventListener("theme:change", onThemeChange);
+    disposed = true; cancelAnimationFrame(rafId); clearTimeout(themePauseTimer); obs.disconnect();
+    window.removeEventListener("theme:change", onRedraw);
+    window.removeEventListener("theme:transition-start", onThemeTransitionStart);
+    window.removeEventListener("theme:transition-end", onThemeTransitionEnd);
+    window.removeEventListener("page:zoom", onRedraw);
     if (simName === "spectrum") {
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
