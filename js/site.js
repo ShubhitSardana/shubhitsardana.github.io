@@ -426,7 +426,16 @@ function renderProfile(profile) {
   const affList = document.querySelector('ul[data-role="affiliations"]');
   if (affList && Array.isArray(profile.affiliations)) {
     affList.replaceChildren(...profile.affiliations.map((line) => {
-      const li = document.createElement("li"); li.textContent = line; return li;
+      const li = document.createElement("li");
+      const match = String(line).match(/^(\d+)\s+(.*)$/);
+      if (match) {
+        const sup = document.createElement("sup");
+        sup.textContent = match[1];
+        li.append(sup, " ", match[2]);
+      } else {
+        li.textContent = line;
+      }
+      return li;
     }));
   }
 
